@@ -1,0 +1,20 @@
+{
+  "tabler": {
+    "name": "Tabler",
+    "href": "tabler/",
+    "tags": [
+      {
+        "zh": "线性",
+        "en": "Outline"
+      },
+      {
+        "zh": "填充",
+        "en": "Filled"
+      }
+    ],
+    "description": {
+      "zh": "5636 个图标",
+      "en": "5636 icons"
+    }
+  }
+}

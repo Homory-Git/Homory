@@ -1,0 +1,21 @@
+(error-page) {
+	# 参数：该站点静态根目录。root 必须写在 handle_errors 内，
+	# 否则 cdn 的 handle @cdn_asset 内设定的 root 会带到错误处理，导致错误页 404
+	handle_errors {
+		root * {args[0]}
+		import error-page-body
+	}
+}
+
+(error-page-body) {
+	# 按当前 URL 的语言前缀选择错误页；错误页是 /{locale}/404/ 与 /{locale}/500/ 目录页
+	map {path} {error_page_prefix} {
+		~^/en-US(/|$) "/en-US"
+		default "/zh-Hans-CN"
+	}
+	@404 expression {http.error.status_code} == 404
+	@5xx expression {http.error.status_code} >= 500
+	rewrite @404 {error_page_prefix}/404/
+	rewrite @5xx {error_page_prefix}/500/
+	file_server
+}

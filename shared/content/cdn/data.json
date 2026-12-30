@@ -1,0 +1,24 @@
+{
+  "resource": [
+    {
+      "id": "font",
+      "url": "/font/",
+      "icon": "icon/tabler/outline/letter-a.svg",
+      "name": { "zh-Hans-CN": "字体", "en-US": "Fonts" },
+      "summary": {
+        "zh-Hans-CN": "跨站点共享的字体样式与字重文件。",
+        "en-US": "Shared font styles and weight files across sites."
+      }
+    },
+    {
+      "id": "icon",
+      "url": "/icon/",
+      "icon": "icon/tabler/outline/icons.svg",
+      "name": { "zh-Hans-CN": "图标", "en-US": "Icons" },
+      "summary": {
+        "zh-Hans-CN": "按集合分类的线性与填充矢量图标。",
+        "en-US": "Outline and filled vector icons grouped by set."
+      }
+    }
+  ]
+}

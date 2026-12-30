@@ -1,0 +1,106 @@
+/* Variable fonts usage:
+:root { font-family: "JetBrainsMono", monospace; }
+@supports (font-variation-settings: normal) {
+  :root { font-family: "JetBrainsMonoVariable", monospace; font-optical-sizing: auto; }
+} */
+@font-face {
+  font-family: JetBrainsMonoVariable;
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("./jetbrains-mono/JetBrainsMonoVariable.woff2") format("woff2");
+}
+@font-face {
+  font-family: JetBrainsMonoVariable;
+  font-style: italic;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("./jetbrains-mono/JetBrainsMonoVariable-Italic.woff2") format("woff2");
+}
+
+/* static fonts */
+@font-face { font-family: "JetBrainsMono"; font-style: normal; font-weight: 100; font-display: swap; src: url("./jetbrains-mono/JetBrainsMono-Thin.woff2") format("woff2"); }
+@font-face { font-family: "JetBrainsMono"; font-style: italic; font-weight: 100; font-display: swap; src: url("./jetbrains-mono/JetBrainsMono-ThinItalic.woff2") format("woff2"); }
+@font-face { font-family: "JetBrainsMono"; font-style: normal; font-weight: 200; font-display: swap; src: url("./jetbrains-mono/JetBrainsMono-ExtraLight.woff2") format("woff2"); }
+@font-face { font-family: "JetBrainsMono"; font-style: italic; font-weight: 200; font-display: swap; src: url("./jetbrains-mono/JetBrainsMono-ExtraLightItalic.woff2") format("woff2"); }
+@font-face { font-family: "JetBrainsMono"; font-style: normal; font-weight: 300; font-display: swap; src: url("./jetbrains-mono/JetBrainsMono-Light.woff2") format("woff2"); }
+@font-face { font-family: "JetBrainsMono"; font-style: italic; font-weight: 300; font-display: swap; src: url("./jetbrains-mono/JetBrainsMono-LightItalic.woff2") format("woff2"); }
+@font-face { font-family: "JetBrainsMono"; font-style: normal; font-weight: 400; font-display: swap; src: url("./jetbrains-mono/JetBrainsMono-Regular.woff2") format("woff2"); }
+@font-face { font-family: "JetBrainsMono"; font-style: italic; font-weight: 400; font-display: swap; src: url("./jetbrains-mono/JetBrainsMono-Italic.woff2") format("woff2"); }
+@font-face { font-family: "JetBrainsMono"; font-style: normal; font-weight: 500; font-display: swap; src: url("./jetbrains-mono/JetBrainsMono-Medium.woff2") format("woff2"); }
+@font-face { font-family: "JetBrainsMono"; font-style: italic; font-weight: 500; font-display: swap; src: url("./jetbrains-mono/JetBrainsMono-MediumItalic.woff2") format("woff2"); }
+@font-face { font-family: "JetBrainsMono"; font-style: normal; font-weight: 600; font-display: swap; src: url("./jetbrains-mono/JetBrainsMono-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "JetBrainsMono"; font-style: italic; font-weight: 600; font-display: swap; src: url("./jetbrains-mono/JetBrainsMono-SemiBoldItalic.woff2") format("woff2"); }
+@font-face { font-family: "JetBrainsMono"; font-style: normal; font-weight: 700; font-display: swap; src: url("./jetbrains-mono/JetBrainsMono-Bold.woff2") format("woff2"); }
+@font-face { font-family: "JetBrainsMono"; font-style: italic; font-weight: 700; font-display: swap; src: url("./jetbrains-mono/JetBrainsMono-BoldItalic.woff2") format("woff2"); }
+@font-face { font-family: "JetBrainsMono"; font-style: normal; font-weight: 800; font-display: swap; src: url("./jetbrains-mono/JetBrainsMono-ExtraBold.woff2") format("woff2"); }
+@font-face { font-family: "JetBrainsMono"; font-style: italic; font-weight: 800; font-display: swap; src: url("./jetbrains-mono/JetBrainsMono-ExtraBoldItalic.woff2") format("woff2"); }
+
+@font-feature-values JetBrainsMonoVariable {
+    @character-variant {
+        cv01: 1; cv02: 2; cv03: 3; cv04: 4; cv05: 5; cv06: 6; cv07: 7; cv08: 8;
+        cv09: 9; cv10: 10; cv11: 11; cv12: 12; cv14: 14; cv15: 15; cv16: 16;
+        cv17: 17; cv18: 18; cv19: 19; cv20: 20; cv99: 99;
+        l-symmetrical:    1; /* l with symmetrical lower stroke */
+        t-curly-tail:     2; /* t with curly tail */
+        g-complex:        3; /* g with more complex construction */
+        j-curly-desc:     4; /* j with curly descender */
+        l-curly-tail:     5; /* l with curly tail */
+        m-shorter-leg:    6; /* m with shorter leg */
+        w-lower-connect:  7; /* W / w with lower middle connection */
+        k-sharp-connect:  8; /* K / k with sharp connection */
+        f-extra-stroke:   9; /* f with additional horizontal stroke */
+        r-open:           10; /* r with more open construction */
+        y-alt-ascender:   11; /* y with different ascender construction */
+        u-traditional:    12; /* u with traditional construction */
+        dollar-broken:    14; /* $ with broken bar */
+        ampersand-alt:    15; /* alternate & */
+        q-bent-tail:      16; /* Q with bent tail */
+        f-curly-asc:      17; /* f with curly ascender */
+        digits-alt:       18; /* alternate 2 / 6 / 9 */
+        eight-old:        19; /* old construction of 8 */
+        five-old:         20; /* old construction of 5 */
+        cyrillic-c:       99; /* highlights Cyrillic C / c */
+    }
+    @styleset {
+        ss01: 1; ss02: 2; ss19: 19; ss20: 20;
+        classic-construction: 1; /* Classic (more neutral) */
+        closed-construction:  2; /* Closed (more lively rhythm) */
+        ligature-gaps:       19; /* Gaps in ≠ ≠= == === ligatures */
+        f-xheight:            20; /* Shift f horizontal stroke to x-height */
+    }
+}
+@font-feature-values "JetBrainsMono" {
+    @character-variant {
+        cv01: 1; cv02: 2; cv03: 3; cv04: 4; cv05: 5; cv06: 6; cv07: 7; cv08: 8;
+        cv09: 9; cv10: 10; cv11: 11; cv12: 12; cv14: 14; cv15: 15; cv16: 16;
+        cv17: 17; cv18: 18; cv19: 19; cv20: 20; cv99: 99;
+        l-symmetrical:    1; /* l with symmetrical lower stroke */
+        t-curly-tail:     2; /* t with curly tail */
+        g-complex:        3; /* g with more complex construction */
+        j-curly-desc:     4; /* j with curly descender */
+        l-curly-tail:     5; /* l with curly tail */
+        m-shorter-leg:    6; /* m with shorter leg */
+        w-lower-connect:  7; /* W / w with lower middle connection */
+        k-sharp-connect:  8; /* K / k with sharp connection */
+        f-extra-stroke:   9; /* f with additional horizontal stroke */
+        r-open:           10; /* r with more open construction */
+        y-alt-ascender:   11; /* y with different ascender construction */
+        u-traditional:    12; /* u with traditional construction */
+        dollar-broken:    14; /* $ with broken bar */
+        ampersand-alt:    15; /* alternate & */
+        q-bent-tail:      16; /* Q with bent tail */
+        f-curly-asc:      17; /* f with curly ascender */
+        digits-alt:       18; /* alternate 2 / 6 / 9 */
+        eight-old:        19; /* old construction of 8 */
+        five-old:         20; /* old construction of 5 */
+        cyrillic-c:       99; /* highlights Cyrillic C / c */
+    }
+    @styleset {
+        ss01: 1; ss02: 2; ss19: 19; ss20: 20;
+        classic-construction: 1; /* Classic (more neutral) */
+        closed-construction:  2; /* Closed (more lively rhythm) */
+        ligature-gaps:       19; /* Gaps in ≠ ≠= == === ligatures */
+        f-xheight:            20; /* Shift f horizontal stroke to x-height */
+    }
+}

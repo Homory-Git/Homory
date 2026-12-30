@@ -1,0 +1,25 @@
+---
+import CatalogCard from '@component/catalog-card.astro';
+import type { Locale } from '@locale';
+
+export interface CatalogEntry {
+  id: string;
+  name: string;
+  subtitle: string;
+  tags?: string[];
+  path?: string;
+  href: string;
+  iconHref: string;
+  external?: boolean;
+}
+
+interface Props {
+  items: CatalogEntry[];
+  locale: Locale;
+  variant?: 'site' | 'app' | 'res';
+}
+const { items, locale, variant = 'res' } = Astro.props;
+---
+<div class={variant === 'site' ? 'site-grid' : 'res-grid'}>
+  {items.map((item) => <CatalogCard {...item} variant={variant} locale={locale} />)}
+</div>

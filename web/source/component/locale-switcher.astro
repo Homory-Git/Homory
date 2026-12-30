@@ -1,0 +1,21 @@
+---
+import { LOCALES, getLocalizedPath, setLocaleHref, type Locale } from '@locale';
+import { t } from '@localization';
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+const others = LOCALES.filter((item) => item !== locale);
+---
+{others.map((target) => (
+  <a
+    class="toggle-btn"
+    href={setLocaleHref(target, path)}
+    hreflang={target}
+    data-locale-target={getLocalizedPath(target, path)}
+    title={t('switch_language', locale)}
+    aria-label={t('switch_language', locale)}
+  >{t('language_text', locale)}</a>
+))}

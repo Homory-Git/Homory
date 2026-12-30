@@ -1,0 +1,11 @@
+---
+import type { Locale } from '@locale';
+import { dictionary } from '@localization';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const payload = JSON.stringify(dictionary(locale)).replace(/</g, '\\u003c');
+---
+<script type="application/json" id="cdn-labels" set:html={payload} />

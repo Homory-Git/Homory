@@ -1,0 +1,33 @@
+---
+import type { PortalCatalog } from '@data/schema';
+import type { Locale } from '@locale';
+import { t } from '@localization';
+
+interface Props {
+  locale: Locale;
+  flow: NonNullable<PortalCatalog['flow']>;
+}
+const { locale, flow } = Astro.props;
+---
+<section class="flow-section" id="flow" aria-labelledby="flow-kicker">
+  <div class="flow-panel">
+    <div class="flow-head">
+      <p class="flow-kicker" id="flow-kicker">{t('flow_kicker', locale)}</p>
+    </div>
+    <div class="flow-canvas" id="flow-canvas">
+      <svg class="flow-links" id="flow-links" aria-hidden="true"></svg>
+      <div class="flow-nodes" id="flow-nodes">
+        {flow.nodes.map((node) => (
+          <article class="flow-node" data-node={node.id}>
+            <div class="flow-node-body">
+              <h3 class="flow-node-name">{node.id}</h3>
+              {node.note && <p class="flow-node-note">{node.note}</p>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<script type="application/json" data-flow-data set:html={JSON.stringify(flow).replace(/</g, '\\u003c')}></script>
+<script src="../script/flow-diagram.ts"></script>

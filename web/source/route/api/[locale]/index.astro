@@ -1,0 +1,55 @@
+---
+import { LOCALES, type Locale } from '@locale';
+import { t } from '@localization';
+import { resolveSiteId } from '@config/site';
+import { loadNamespaceIndex } from '@data/loader';
+import CatalogPageLayout from '@layout/catalog-page-layout.astro';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+const site = resolveSiteId(process.env.SITE);
+const index = loadNamespaceIndex();
+const namespaces = Object.entries(index).map(([name, path]) => ({
+  name,
+  path,
+  href: `/${locale}${path}`,
+  desc: t('namespace_card_desc', locale).replace('{name}', name),
+}));
+---
+<CatalogPageLayout
+  locale={locale}
+  title={t(`title_${site}`, locale)}
+  description={t(`desc_${site}`, locale)}
+  path="/"
+  alternates={[...LOCALES]}
+  hero={t('hero_api', locale)}
+  heroDesc={t('hero_api_desc', locale)}
+  sectionId="namespaces"
+  sectionTitle={t('namespace_title', locale)}
+  sectionDesc={t('namespace_desc', locale)}
+>
+  <div class="res-grid" id="api-grid">
+    {namespaces.map((item) => (
+      <article class="res-card">
+        <div class="res-card-header">
+          <span class="res-card-icon" aria-hidden="true">
+            <svg class="ui-icon"><use href="#i-brand-c-sharp" /></svg>
+          </span>
+          <div class="res-card-title">
+            <h3 class="res-card-name">{item.name}</h3>
+            <p class="res-card-path">{item.path}</p>
+          </div>
+        </div>
+        <p class="res-card-desc">{item.desc}</p>
+        <div class="res-card-footer">
+          <a class="btn btn-secondary btn-sm" href={item.href}>
+            <span>{t('visit', locale)}</span>
+            <svg class="ui-icon ui-link" aria-hidden="true"><use href="#i-link" /></svg>
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</CatalogPageLayout>

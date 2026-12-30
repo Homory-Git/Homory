@@ -1,0 +1,19 @@
+# 源文件：deploy/systemd/homory-deploy@.service
+# 安装：install -m 0644 deploy/systemd/homory-deploy@.service /etc/systemd/system/
+[Unit]
+Description=Homory Deploy %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+WorkingDirectory=/homory/Codebase/Homory
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=-/homory/Environment/_/.Homory.Environment
+ExecStart=/homory/Environment/_/.Homory.Deploy %i
+TimeoutStartSec=1800
+Nice=10
+StandardOutput=journal
+StandardError=journal

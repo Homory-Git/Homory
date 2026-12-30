@@ -1,0 +1,49 @@
+---
+import { GLOBAL_INFO, LEGAL_INFO } from '@config/global';
+import { CDN_ORIGIN, resolveSiteId, SITE_REGISTRY } from '@config/site';
+import { getLocalizedPath, type Locale } from '@locale';
+import { t } from '@localization';
+import LegalModal from '@component/legal-modal.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const site = SITE_REGISTRY[resolveSiteId(process.env.SITE)];
+const home = getLocalizedPath(locale, '/');
+const wwwOrigin = SITE_REGISTRY.www.origin;
+const currentYear = new Date().getFullYear();
+const copyrightRange = currentYear > GLOBAL_INFO.copyrightSince
+  ? `${GLOBAL_INFO.copyrightSince}–${currentYear}`
+  : String(GLOBAL_INFO.copyrightSince);
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    {site.id === 'www' ? (
+      <>
+        <span>© {copyrightRange} <a href={home}>{GLOBAL_INFO.organization}</a> · <a href="mailto:homory@homory.cloud">homory@homory.cloud</a></span>
+        <span class="footer-records">
+          <button class="link-btn" type="button" data-open-convention>{t('convention_link', locale)}</button>
+          {LEGAL_INFO && (
+            <>
+              <span>
+                {t('filing_icp_prefix', locale)}<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{LEGAL_INFO.icpCode}</a>{t('filing_icp_suffix', locale)}
+              </span>
+              <span>
+                <img class="security" src={`${CDN_ORIGIN}/filling.png`} width="20" height="22" alt="" />
+                {t('filing_psf_prefix', locale)}<a href={`https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=${encodeURIComponent(LEGAL_INFO.psfCode)}`} target="_blank" rel="noopener noreferrer">{LEGAL_INFO.psfCode}</a>{t('filing_psf_suffix', locale)}
+              </span>
+            </>
+          )}
+        </span>
+      </>
+    ) : (
+      <>
+        <span>© {copyrightRange} <a href={`${wwwOrigin}/`} target="_blank" rel="noopener noreferrer">{GLOBAL_INFO.organization}</a> · <a href={home}>{t(site.brandKey, locale)}</a></span>
+        <span>{t('footer_support', locale)} · <a href="mailto:homory@homory.cloud">homory@homory.cloud</a></span>
+      </>
+    )}
+  </div>
+</footer>
+{site.id === 'www' && <LegalModal locale={locale} />}

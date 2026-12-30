@@ -1,0 +1,250 @@
+---
+import { LOCALES, getLocalizedPath, type Locale } from '@locale';
+import { t } from '@localization';
+import CdnPageLayout from '@layout/cdn-page-layout.astro';
+import tablerLocale from '@asset/json/core/icon/tabler/locale.json';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+const isEn = locale === 'en-US';
+const tablerData = JSON.stringify({
+  categories: isEn ? {} : (tablerLocale.categories?.zh ?? {}),
+  search: isEn ? {} : (tablerLocale.search?.zh ?? {}),
+}).replace(/</g, '\\u003c');
+const title = `Homory · ${t('brand_cdn', locale)} · ${t('brand_icon', locale)} - Tabler`;
+const description = locale === 'en-US'
+  ? 'Tabler · Search, filter, and customize icons — click any icon to inspect, copy code, or download.'
+  : 'Tabler · 检索、筛选并自定义 Tabler 图标集 —— 点击任意图标查看详情、复制代码或下载文件。';
+---
+<CdnPageLayout
+  locale={locale}
+  title={title}
+  description={description}
+  path="/icon/tabler/"
+  scriptId="script/cdn/icon-tabler.js"
+  crumbs={[
+    { label: t('brand_icon', locale), href: getLocalizedPath(locale, '/icon/') },
+    { label: 'Tabler', href: getLocalizedPath(locale, '/icon/tabler/') },
+  ]}
+  componentStyles={['style/core/icon.css', 'style/core/list.css']}
+>
+  <main class="container">
+    <section class="hero">
+      <h1>Tabler</h1>
+    </section>
+
+    <section class="section" id="icon">
+      <div class="section-head">
+        <h2><svg class="ui-icon" aria-hidden="true"><use href="#i-icons" /></svg><span>{t('icons_title', locale)}</span></h2>
+        <p>{t('icons_desc', locale)}</p>
+      </div>
+
+      <div class="browser-controls">
+        <div class="control-group span-2">
+          <label class="control-label" for="search-input">{t('search_label', locale)}</label>
+          <div class="search-wrap" id="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+              <path d="M21 21l-6 -6" />
+            </svg>
+            <input class="search-input" id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder={t('search_placeholder', locale)} aria-label={t('search_aria', locale)} />
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            <button class="search-clear" id="search-clear" type="button" aria-label={t('search_clear', locale)} hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6l-12 12" />
+                <path d="M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="sort-select">{t('filter_sort', locale)}</label>
+          <div class="select-wrap">
+            <select id="sort-select">
+              <option value="name-asc">{t('sort_name_asc', locale)}</option>
+              <option value="name-desc">{t('sort_name_desc', locale)}</option>
+            </select>
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="category-select">{t('filter_category', locale)}</label>
+          <div class="select-wrap">
+            <select id="category-select">
+              <option value="all">{t('cat_all', locale)}</option>
+            </select>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label" id="style-label">{t('filter_style', locale)}</span>
+          <div class="seg" id="style-seg" role="group" aria-labelledby="style-label">
+            <button type="button" data-style="all" aria-pressed="true">{t('style_all', locale)}</button>
+            <button type="button" data-style="outline" aria-pressed="false">{t('style_outline', locale)}</button>
+            <button type="button" data-style="filled" aria-pressed="false">{t('style_filled', locale)}</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="grid-size">{t('filter_size', locale)}</label>
+          <div class="range-wrap">
+            <input class="range" id="grid-size" type="range" min="16" max="48" step="2" value="28" />
+            <output id="grid-size-out" for="grid-size">28px</output>
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="stroke-slider">{t('filter_stroke', locale)}</label>
+          <div class="range-wrap">
+            <input class="range" id="stroke-slider" type="range" min="0.5" max="3" step="0.5" value="2" />
+            <output id="stroke-out" for="stroke-slider">2</output>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label" id="fav-label">{t('filter_fav', locale)}</span>
+          <button class="fav-toggle" id="fav-toggle" type="button" aria-pressed="false" aria-labelledby="fav-label fav-toggle-text">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245" />
+            </svg>
+            <span id="fav-toggle-text">{t('fav_filter', locale)} (0)</span>
+          </button>
+        </div>
+        <div class="control-group span-all">
+          <span class="control-label" id="color-label">{t('filter_color', locale)}</span>
+          <div class="swatch-line">
+            <div class="swatches" id="swatches" role="group" aria-labelledby="color-label"></div>
+            <button class="link-btn" id="reset-filters" type="button">{t('reset_filters', locale)}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-meta">
+        <span id="results-count">{t('loading', locale)}</span>
+        <span id="results-set">{t('set_name', locale)}</span>
+      </div>
+
+      <div class="icon-grid" id="icon-grid"></div>
+
+      <div class="empty" id="empty-state" hidden>
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+          <path d="M21 21l-6 -6" />
+        </svg>
+        <h3 id="empty-title">{t('empty_title', locale)}</h3>
+        <p id="empty-desc">{t('empty_desc', locale)}</p>
+        <button class="btn btn-secondary btn-sm" id="empty-clear" type="button">{t('empty_clear', locale)}</button>
+      </div>
+
+      <div class="load-more-wrap" id="load-more-wrap" hidden>
+        <button class="btn btn-secondary" id="load-more" type="button">{t('load_more_plain', locale)}</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="icon-dialog" id="icon-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <header class="dialog-head">
+        <div class="dialog-title-wrap">
+          <h3 class="dialog-title" id="dialog-title"></h3>
+          <span class="tag" id="dialog-style-tag"></span>
+        </div>
+        <div class="dialog-head-actions">
+          <button class="icon-btn" id="dialog-fav" type="button" aria-pressed="false" aria-label={t('fav_add', locale)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="dialog-close" type="button" aria-label={t('dlg_close', locale)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6l-12 12" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div class="dialog-body" id="dialog-body">
+        <div class="dialog-preview-col">
+          <div class="preview-stage"><span class="preview-glyph" id="preview-glyph"></span></div>
+          <div class="preview-controls">
+            <div class="control-group">
+              <span class="control-label" id="dialog-style-label">{t('filter_style', locale)}</span>
+              <div class="seg seg-sm" id="dialog-style-seg" role="group" aria-labelledby="dialog-style-label">
+                <button type="button" data-style="outline" aria-pressed="true">{t('style_outline', locale)}</button>
+                <button type="button" data-style="filled" aria-pressed="false">{t('style_filled', locale)}</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="dialog-size">{t('dlg_size', locale)}</label>
+              <div class="range-wrap">
+                <input class="range" id="dialog-size" type="range" min="24" max="160" step="4" value="96" />
+                <output id="dialog-size-out" for="dialog-size">96px</output>
+              </div>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="dialog-stroke">{t('filter_stroke', locale)}</label>
+              <div class="range-wrap">
+                <input class="range" id="dialog-stroke" type="range" min="0.5" max="3" step="0.5" value="2" />
+                <output id="dialog-stroke-out" for="dialog-stroke">2</output>
+              </div>
+            </div>
+            <div class="control-group">
+              <span class="control-label" id="dialog-color-label">{t('filter_color', locale)}</span>
+              <div class="swatches" id="dialog-swatches" role="group" aria-labelledby="dialog-color-label"></div>
+            </div>
+          </div>
+          <div class="preview-actions">
+            <button class="btn btn-primary" id="download-svg" type="button">{t('dlg_download_svg', locale)}</button>
+            <button class="btn btn-secondary" id="download-png" type="button">{t('dlg_download_png', locale)}</button>
+          </div>
+        </div>
+        <div class="dialog-detail-col">
+          <div class="quick-copies" id="quick-copies"></div>
+          <div class="meta-list" id="meta-list"></div>
+          <div class="code-tabs">
+            <div class="code-tabbar" id="code-tabbar" role="tablist" aria-label={t('code_format_aria', locale)}></div>
+            <div class="code-pre-wrap" id="dialog-code-panel" role="tabpanel">
+              <pre class="code-pre"><code id="dialog-code"></code></pre>
+              <button class="icon-btn code-copy" id="copy-code" type="button" aria-label={t('dlg_copy_code', locale)}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" />
+                  <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="related" id="related-block">
+            <h4 class="related-head">{t('dlg_related', locale)}</h4>
+            <div class="related-row" id="related-row"></div>
+          </div>
+        </div>
+      </div>
+      <footer class="dialog-foot">
+        <button class="btn btn-secondary btn-sm" id="dialog-prev" type="button">{t('dlg_prev', locale)}</button>
+        <span class="dialog-pos" id="dialog-pos"></span>
+        <button class="btn btn-secondary btn-sm" id="dialog-next" type="button">{t('dlg_next', locale)}</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <div class="color-picker" id="color-picker" popover="manual" role="dialog" aria-labelledby="color-picker-title">
+    <div class="color-picker-head">
+      <span class="color-picker-title" id="color-picker-title">{t('color_custom', locale)}</span>
+      <button class="icon-btn color-picker-close" id="color-picker-close" type="button" aria-label={t('dlg_close', locale)}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6l-12 12" />
+          <path d="M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="color-picker-presets" id="color-picker-presets" role="group" aria-label={t('color_presets', locale)}></div>
+    <div class="color-picker-area" id="color-picker-area" aria-hidden="true">
+      <span class="color-picker-thumb" id="color-picker-thumb"></span>
+    </div>
+    <input class="color-picker-hue" id="color-picker-hue" type="range" min="0" max="360" step="1" value="0" aria-label={t('color_hue', locale)} />
+    <div class="color-picker-foot">
+      <span class="color-picker-preview" id="color-picker-preview" aria-hidden="true"></span>
+      <input class="color-picker-hex" id="color-picker-hex" type="text" maxlength="7" autocomplete="off" spellcheck="false" placeholder="#RRGGBB" aria-label={t('color_hex', locale)} />
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="application/json" id="tabler-data" set:html={tablerData} />
+</CdnPageLayout>

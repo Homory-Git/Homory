@@ -1,0 +1,23 @@
+---
+import { getEntry, render } from 'astro:content';
+import { LOCALES, type Locale } from '@locale';
+import DocumentLayout from '@layout/document-layout.astro';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+const doc = await getEntry('legalDocument', `terms.${locale}`);
+if (!doc) throw new Error(`缺少服务条款：terms.${locale}`);
+const { Content, headings } = await render(doc);
+---
+<DocumentLayout
+  locale={locale}
+  title={doc.data.title}
+  description={doc.data.summary ?? doc.data.title}
+  path="/legal/terms/"
+  alternates={[...LOCALES]}
+  headings={headings}
+>
+  <Content />
+</DocumentLayout>

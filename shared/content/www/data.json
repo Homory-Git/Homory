@@ -1,0 +1,493 @@
+{
+  "portal": [
+    {
+      "id": "api",
+      "url": "https://api.homory.com/",
+      "host": "api.homory.com",
+      "icon": "icon/tabler/outline/api.svg",
+      "name": {
+        "zh-Hans-CN": "接口服务",
+        "en-US": "Api Service"
+      },
+      "tags": [
+        {
+          "zh-Hans-CN": "接口",
+          "en-US": "Api"
+        },
+        {
+          "zh-Hans-CN": "文档",
+          "en-US": "Docs"
+        }
+      ],
+      "subtitle": {
+        "zh-Hans-CN": "为应用与工具提供稳定、统一的接口能力。",
+        "en-US": "Stable, unified interfaces for apps and tools built on Homory."
+      }
+    },
+    {
+      "id": "app",
+      "url": "https://app.homory.com/",
+      "host": "app.homory.com",
+      "icon": "icon/tabler/outline/apps.svg",
+      "name": {
+        "zh-Hans-CN": "应用中心",
+        "en-US": "Application Center"
+      },
+      "tags": [
+        {
+          "zh-Hans-CN": "应用",
+          "en-US": "App"
+        },
+        {
+          "zh-Hans-CN": "中心",
+          "en-US": "Center"
+        }
+      ],
+      "subtitle": {
+        "zh-Hans-CN": "Homory 出品的在线应用与工具集合。",
+        "en-US": "Online applications and utilities crafted by Homory."
+      }
+    },
+    {
+      "id": "cdn",
+      "url": "https://cdn.homory.com/",
+      "host": "cdn.homory.com",
+      "icon": "icon/tabler/outline/packages.svg",
+      "name": {
+        "zh-Hans-CN": "静态资源",
+        "en-US": "Static Assets"
+      },
+      "tags": [
+        {
+          "zh-Hans-CN": "资源",
+          "en-US": "Asset"
+        },
+        {
+          "zh-Hans-CN": "清单",
+          "en-US": "Catalog"
+        }
+      ],
+      "subtitle": {
+        "zh-Hans-CN": "统一承载站点公共静态内容，稳定分发。",
+        "en-US": "Shared static content for Homory sites, served reliably."
+      }
+    }
+  ],
+  "flow": {
+    "nodes": [
+      {
+        "id": "AI",
+        "note": "LLM"
+      },
+      {
+        "id": "API CODE",
+        "note": "Api"
+      },
+      {
+        "id": "APP CODE",
+        "note": "App"
+      },
+      {
+        "id": "CDN ASSETS",
+        "note": "Cdn"
+      },
+      {
+        "id": "GIT",
+        "note": "Git"
+      },
+      {
+        "id": "GITHUB",
+        "note": "Homory"
+      },
+      {
+        "id": "POSTGRESQL",
+        "note": "Data"
+      },
+      {
+        "id": "REDIS",
+        "note": "Cache"
+      },
+      {
+        "id": "ECS",
+        "note": "Linux-Ubuntu"
+      },
+      {
+        "id": "API",
+        "note": "api.homory.com"
+      },
+      {
+        "id": "CDN",
+        "note": "cdn.homory.com"
+      },
+      {
+        "id": "CLIENT",
+        "note": "Modern Browsers"
+      },
+      {
+        "id": "DOTNET",
+        "note": ".NET / C#"
+      },
+      {
+        "id": "CADDY",
+        "note": "Web Server"
+      },
+      {
+        "id": "APP",
+        "note": "app.homory.com"
+      },
+      {
+        "id": "NODE.JS",
+        "note": "Next.js / React"
+      }
+    ],
+    "flows": [
+      {
+        "from": "AI",
+        "to": "API CODE",
+        "label": "agent",
+        "fs": [
+          "right",
+          0.3
+        ],
+        "ts": [
+          "left",
+          0.5
+        ],
+        "route": "h"
+      },
+      {
+        "from": "AI",
+        "to": "APP CODE",
+        "label": "agent",
+        "fs": [
+          "right",
+          0.5
+        ],
+        "ts": [
+          "left",
+          0.5
+        ],
+        "route": "h"
+      },
+      {
+        "from": "AI",
+        "to": "CDN ASSETS",
+        "label": "agent",
+        "fs": [
+          "right",
+          0.7
+        ],
+        "ts": [
+          "left",
+          0.5
+        ],
+        "route": "h"
+      },
+      {
+        "from": "API CODE",
+        "to": "GIT",
+        "label": "synchronize",
+        "bidir": true,
+        "fs": [
+          "right",
+          0.5
+        ],
+        "ts": [
+          "left",
+          0.28
+        ],
+        "route": "h",
+        "lane": -120
+      },
+      {
+        "from": "APP CODE",
+        "to": "GIT",
+        "label": "synchronize",
+        "bidir": true,
+        "fs": [
+          "right",
+          0.5
+        ],
+        "ts": [
+          "left",
+          0.5
+        ],
+        "route": "h"
+      },
+      {
+        "from": "CDN ASSETS",
+        "to": "GIT",
+        "label": "synchronize",
+        "bidir": true,
+        "fs": [
+          "right",
+          0.5
+        ],
+        "ts": [
+          "left",
+          0.74
+        ],
+        "route": "h",
+        "lane": -120
+      },
+      {
+        "from": "GIT",
+        "to": "GITHUB",
+        "label": "synchronize",
+        "bidir": true,
+        "fs": [
+          "right",
+          0.5
+        ],
+        "ts": [
+          "left",
+          0.5
+        ],
+        "route": "h"
+      },
+      {
+        "from": "GIT",
+        "to": "ECS",
+        "label": "push & auto build & deploy",
+        "fs": [
+          "bottom",
+          0.62
+        ],
+        "ts": [
+          "top",
+          0.5
+        ],
+        "route": "v"
+      },
+      {
+        "from": "ECS",
+        "to": "CDN",
+        "label": "build & deploy",
+        "fs": [
+          "bottom",
+          0.5
+        ],
+        "ts": [
+          "top",
+          0.5
+        ],
+        "route": "v",
+        "ldx": 26
+      },
+      {
+        "from": "ECS",
+        "to": "API",
+        "label": "build & deploy",
+        "fs": [
+          "left",
+          0.35
+        ],
+        "ts": [
+          "right",
+          0.25
+        ],
+        "route": "h",
+        "lane": -28
+      },
+      {
+        "from": "ECS",
+        "to": "APP",
+        "label": "build & deploy",
+        "fs": [
+          "left",
+          0.8
+        ],
+        "ts": [
+          "top",
+          0.55
+        ]
+      },
+      {
+        "from": "ECS",
+        "to": "CADDY",
+        "label": "host",
+        "bidir": true,
+        "fs": [
+          "left",
+          0.15
+        ],
+        "ts": [
+          "right",
+          0.3
+        ],
+        "route": "h",
+        "lane": -108
+      },
+      {
+        "from": "API",
+        "to": "POSTGRESQL",
+        "label": "data",
+        "bidir": true,
+        "fs": [
+          "top",
+          0.5
+        ],
+        "ts": [
+          "bottom",
+          0.5
+        ],
+        "route": "v",
+        "ldx": 26
+      },
+      {
+        "from": "API",
+        "to": "REDIS",
+        "label": "cache",
+        "bidir": true,
+        "fs": [
+          "left",
+          0.5
+        ],
+        "ts": [
+          "right",
+          0.5
+        ],
+        "route": "h"
+      },
+      {
+        "from": "API",
+        "to": "DOTNET",
+        "label": "runtime",
+        "bidir": true,
+        "fs": [
+          "bottom",
+          0.28
+        ],
+        "ts": [
+          "top",
+          0.5
+        ],
+        "route": "v"
+      },
+      {
+        "from": "API",
+        "to": "CDN",
+        "label": "request & response",
+        "bidir": true,
+        "fs": [
+          "right",
+          0.5
+        ],
+        "ts": [
+          "left",
+          0.5
+        ],
+        "route": "h"
+      },
+      {
+        "from": "API",
+        "to": "CADDY",
+        "label": "proxy",
+        "bidir": true,
+        "fs": [
+          "bottom",
+          0.5
+        ],
+        "ts": [
+          "top",
+          0.5
+        ],
+        "route": "v",
+        "ldx": 24
+      },
+      {
+        "from": "API",
+        "to": "APP",
+        "label": "call & push",
+        "bidir": true,
+        "fs": [
+          "bottom",
+          0.7
+        ],
+        "ts": [
+          "top",
+          0.2
+        ],
+        "route": "v",
+        "lane": -60
+      },
+      {
+        "from": "CADDY",
+        "to": "CLIENT",
+        "label": "request & response",
+        "bidir": true,
+        "fs": [
+          "left",
+          0.5
+        ],
+        "ts": [
+          "right",
+          0.5
+        ],
+        "route": "h"
+      },
+      {
+        "from": "CADDY",
+        "to": "APP",
+        "label": "proxy",
+        "bidir": true,
+        "fs": [
+          "right",
+          0.5
+        ],
+        "ts": [
+          "left",
+          0.5
+        ],
+        "route": "h"
+      },
+      {
+        "from": "CADDY",
+        "to": "CDN",
+        "label": "proxy",
+        "bidir": true,
+        "fs": [
+          "top",
+          0.72
+        ],
+        "ts": [
+          "bottom",
+          0.35
+        ],
+        "route": "v",
+        "lane": 60
+      },
+      {
+        "from": "APP",
+        "to": "CDN",
+        "label": "request & response",
+        "bidir": true,
+        "fs": [
+          "top",
+          0.85
+        ],
+        "ts": [
+          "bottom",
+          0.65
+        ],
+        "route": "v",
+        "lane": -60
+      },
+      {
+        "from": "APP",
+        "to": "NODE.JS",
+        "label": "runtime",
+        "bidir": true,
+        "fs": [
+          "right",
+          0.5
+        ],
+        "ts": [
+          "left",
+          0.5
+        ],
+        "route": "h"
+      }
+    ]
+  }
+}

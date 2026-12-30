@@ -1,0 +1,10 @@
+packages:
+  - shared/*
+  - web
+
+allowBuilds:
+  esbuild: true
+
+minimumReleaseAgeExclude:
+  - '@astrojs/runtime@0.1.7'
+  - astro@7.5.5

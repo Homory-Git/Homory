@@ -1,0 +1,13 @@
+/* L4：资源站点差异，沿用旧站节奏与标题处理 */
+.hero h1 {
+  text-wrap: balance;
+}
+
+.hero-desc,
+.usage-desc {
+  white-space: pre-line;
+}
+
+[data-theme="dark"] .res-card-icon img {
+  filter: invert(1);
+}

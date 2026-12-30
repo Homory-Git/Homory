@@ -1,0 +1,10 @@
+---
+import { LOCALES, type Locale } from '@locale';
+import ErrorPage from '@component/error-page.astro';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+---
+<ErrorPage locale={locale} status="404" />

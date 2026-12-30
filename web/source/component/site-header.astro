@@ -1,0 +1,51 @@
+---
+import type { Locale } from '@locale';
+import { getLocalizedPath } from '@locale';
+import { t } from '@localization';
+import { BRAND_NAME } from '@brand';
+import { CDN_ORIGIN, resolveSiteId, SITE_REGISTRY } from '@config/site';
+import LocaleSwitcher from '@component/locale-switcher.astro';
+import ThemeToggle from '@component/theme-toggle.astro';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  crumbs?: { label: string; href: string }[] | undefined;
+}
+const { locale, path, crumbs = [] } = Astro.props;
+const site = SITE_REGISTRY[resolveSiteId(process.env.SITE)];
+const home = getLocalizedPath(locale, '/');
+const markLink = crumbs[0]?.href ?? home;
+const wwwOrigin = SITE_REGISTRY.www.origin;
+---
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    {site.id === 'www' ? (
+      <a class="brand" href={home} aria-label={BRAND_NAME}>
+        <img class="brand-mark" src={`${CDN_ORIGIN}/favicon.svg`} alt="" aria-hidden="true" />
+        <span class="brand-text">{BRAND_NAME}</span>
+      </a>
+    ) : (
+      <div class="brand">
+        <a class="brand-mark-link" href={markLink} aria-label={t(site.brandKey, locale)}>
+          <img class="brand-mark" src={`${CDN_ORIGIN}/favicon.svg`} alt="" aria-hidden="true" width="28" height="28" />
+        </a>
+        <span class="brand-text">
+          <a class="brand-link" href={`${wwwOrigin}/`} target="_blank" rel="noopener noreferrer"><span>{BRAND_NAME}</span><span class="sr-only">{t('new_tab', locale)}</span></a>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <a class="brand-link" href={home}>{t(site.brandKey, locale)}</a>
+          {crumbs.map((crumb, index) => (
+            <>
+              <span class="brand-sep" aria-hidden="true">{index === crumbs.length - 1 && index > 0 ? '-' : '·'}</span>
+              <a class="brand-link" href={crumb.href} aria-current={index === crumbs.length - 1 ? 'page' : undefined}>{crumb.label}</a>
+            </>
+          ))}
+        </span>
+      </div>
+    )}
+    <div class="nav-actions">
+      <LocaleSwitcher locale={locale} path={path} />
+      <ThemeToggle locale={locale} />
+    </div>
+  </div>
+</header>

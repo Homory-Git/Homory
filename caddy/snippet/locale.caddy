@@ -1,0 +1,36 @@
+(locale-negotiation) {
+	# 1) 默认中文
+	vars negotiated_locale "zh-Hans-CN"
+	# 2) Accept-Language 首个标签为 en 或 en-* → en-US（忽略大小写，与 negotiateLocale() 完全同构）
+	@al_en header_regexp al_en Accept-Language "(?i)^en(?:[-,;]|$)"
+	vars @al_en negotiated_locale "en-US"
+
+	# 3) 根域 Cookie 覆盖（vars 对命名 matcher 按出现顺序执行，后者胜出）
+	@cookie_zh header_regexp h_cookie_zh Cookie "(?:^|; *)homory_locale=zh-Hans-CN(?:;|$)"
+	@cookie_en header_regexp h_cookie_en Cookie "(?:^|; *)homory_locale=en-US(?:;|$)"
+	vars @cookie_zh negotiated_locale "zh-Hans-CN"
+	vars @cookie_en negotiated_locale "en-US"
+
+	handle / {
+		header Cache-Control "private, no-store"
+		redir * /{vars.negotiated_locale}/ 302
+	}
+
+	# 语言切换：白名单校验后写 .homory.com 根域 Cookie 再 302，杜绝开放重定向；
+	# 含 .. 的 to 直接失败关闭回默认语言，不写 Cookie
+	map {query.to} {safe_to} {safe_locale} {
+		~^/(en-US)/.* ${0} "en-US"
+		~^/(zh-Hans-CN)/.* ${0} "zh-Hans-CN"
+		default "/zh-Hans-CN/" "zh-Hans-CN"
+	}
+	@unsafe_to {
+		path /set-locale
+		expression {query.to}.contains("..")
+	}
+	redir @unsafe_to /{vars.negotiated_locale}/ 302
+	handle /set-locale {
+		header Set-Cookie "homory_locale={safe_locale}; Path=/; Domain=.homory.com; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax"
+		header Cache-Control "private, no-store"
+		redir {safe_to} 302
+	}
+}

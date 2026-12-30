@@ -1,0 +1,376 @@
+{
+  "font": "jetbrains-mono",
+  "type": "latin",
+  "isVariable": true,
+  "variableWeightRange": {
+    "min": 100,
+    "max": 800
+  },
+  "staticWeights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800
+  ],
+  "supportsFontFeatures": true,
+  "fontFeatures": [
+    {
+      "tag": "cv01",
+      "name": {
+        "zh": "l with symmetrical lower stroke",
+        "en": "l with symmetrical lower stroke"
+      },
+      "description": {
+        "zh": "下笔对称的小写字母 l。",
+        "en": "Lower-case l with a symmetrical lower stroke."
+      }
+    },
+    {
+      "tag": "cv02",
+      "name": {
+        "zh": "t with curly tail",
+        "en": "t with curly tail"
+      },
+      "description": {
+        "zh": "带弯曲尾巴的小写字母 t。",
+        "en": "Lower-case t with a curly tail."
+      }
+    },
+    {
+      "tag": "cv03",
+      "name": {
+        "zh": "g with more complex construction",
+        "en": "g with more complex construction"
+      },
+      "description": {
+        "zh": "结构更复杂的小写字母 g。",
+        "en": "Lower-case g with a more complex construction."
+      }
+    },
+    {
+      "tag": "cv04",
+      "name": {
+        "zh": "j with curly descender",
+        "en": "j with curly descender"
+      },
+      "description": {
+        "zh": "带弯曲下伸部的小写字母 j。",
+        "en": "Lower-case j with a curly descender."
+      }
+    },
+    {
+      "tag": "cv05",
+      "name": {
+        "zh": "l with curly tail",
+        "en": "l with curly tail"
+      },
+      "description": {
+        "zh": "带弯曲尾巴的小写字母 l。",
+        "en": "Lower-case l with a curly tail."
+      }
+    },
+    {
+      "tag": "cv06",
+      "name": {
+        "zh": "m with shorter leg",
+        "en": "m with shorter leg"
+      },
+      "description": {
+        "zh": "腿部较短的小写字母 m。",
+        "en": "Lower-case m with a shorter leg."
+      }
+    },
+    {
+      "tag": "cv07",
+      "name": {
+        "zh": "W/w with lower middle connection",
+        "en": "W/w with lower middle connection"
+      },
+      "description": {
+        "zh": "中部连接位置更低的 W/w。",
+        "en": "W and w with a lower middle connection."
+      }
+    },
+    {
+      "tag": "cv08",
+      "name": {
+        "zh": "K/k with sharp connection",
+        "en": "K/k with sharp connection"
+      },
+      "description": {
+        "zh": "连接处更锐利的 K/k。",
+        "en": "K and k with a sharp connection."
+      }
+    },
+    {
+      "tag": "cv09",
+      "name": {
+        "zh": "f with additional horizontal stroke",
+        "en": "f with additional horizontal stroke"
+      },
+      "description": {
+        "zh": "增加一条横笔画的小写字母 f。",
+        "en": "Lower-case f with an additional horizontal stroke."
+      }
+    },
+    {
+      "tag": "cv10",
+      "name": {
+        "zh": "r with more open construction",
+        "en": "r with more open construction"
+      },
+      "description": {
+        "zh": "结构更开放的小写字母 r。",
+        "en": "Lower-case r with a more open construction."
+      }
+    },
+    {
+      "tag": "cv11",
+      "name": {
+        "zh": "y with different ascender construction",
+        "en": "y with different ascender construction"
+      },
+      "description": {
+        "zh": "上伸部结构不同的小写字母 y。",
+        "en": "Lower-case y with a different ascender construction."
+      }
+    },
+    {
+      "tag": "cv12",
+      "name": {
+        "zh": "u with traditional construction",
+        "en": "u with traditional construction"
+      },
+      "description": {
+        "zh": "传统结构的小写字母 u。",
+        "en": "Lower-case u with a traditional construction."
+      }
+    },
+    {
+      "tag": "cv14",
+      "name": {
+        "zh": "$ with broken bar",
+        "en": "$ with broken bar"
+      },
+      "description": {
+        "zh": "竖线断开的美元符号 $。",
+        "en": "Dollar sign with a broken vertical bar."
+      }
+    },
+    {
+      "tag": "cv15",
+      "name": {
+        "zh": "alternate &",
+        "en": "alternate &"
+      },
+      "description": {
+        "zh": "符号 & 的替代字形。",
+        "en": "Alternate form of the ampersand."
+      }
+    },
+    {
+      "tag": "cv16",
+      "name": {
+        "zh": "Q with bent tail",
+        "en": "Q with bent tail"
+      },
+      "description": {
+        "zh": "带弯曲尾巴的大写字母 Q。",
+        "en": "Capital Q with a bent tail."
+      }
+    },
+    {
+      "tag": "cv17",
+      "name": {
+        "zh": "f with curly ascender",
+        "en": "f with curly ascender"
+      },
+      "description": {
+        "zh": "带弯曲上伸部的小写字母 f。",
+        "en": "Lower-case f with a curly ascender."
+      }
+    },
+    {
+      "tag": "cv18",
+      "name": {
+        "zh": "alternate 2 / 6 / 9",
+        "en": "alternate 2 / 6 / 9"
+      },
+      "description": {
+        "zh": "数字 2、6、9 的替代字形。",
+        "en": "Alternate forms of the digits two, six and nine."
+      }
+    },
+    {
+      "tag": "cv19",
+      "name": {
+        "zh": "old construction of 8",
+        "en": "old construction of 8"
+      },
+      "description": {
+        "zh": "数字 8 的旧式结构字形。",
+        "en": "Older construction of the digit eight."
+      }
+    },
+    {
+      "tag": "cv20",
+      "name": {
+        "zh": "old construction of 5",
+        "en": "old construction of 5"
+      },
+      "description": {
+        "zh": "数字 5 的旧式结构字形。",
+        "en": "Older construction of the digit five."
+      }
+    },
+    {
+      "tag": "cv99",
+      "name": {
+        "zh": "highlights Cyrillic C / c",
+        "en": "highlights Cyrillic C / c"
+      },
+      "description": {
+        "zh": "突出显示西里尔字母 C/c 的字形。",
+        "en": "Highlights the Cyrillic C and c glyphs."
+      }
+    },
+    {
+      "tag": "ss01",
+      "name": {
+        "zh": "Classic (more neutral)",
+        "en": "Classic (more neutral)"
+      },
+      "description": {
+        "zh": "使用更中性的经典字形结构。",
+        "en": "Uses the classic, more neutral letter construction."
+      }
+    },
+    {
+      "tag": "ss02",
+      "name": {
+        "zh": "Closed (more lively rhythm)",
+        "en": "Closed (more lively rhythm)"
+      },
+      "description": {
+        "zh": "使用封闭式结构，节奏更活泼。",
+        "en": "Uses the closed construction with a livelier rhythm."
+      }
+    },
+    {
+      "tag": "ss19",
+      "name": {
+        "zh": "Gaps in ≠ ≠= == === ligatures",
+        "en": "Gaps in ≠ ≠= == === ligatures"
+      },
+      "description": {
+        "zh": "在不等于及等号连字（≠、≠=、==、===）中加入间隙。",
+        "en": "Adds gaps to the not-equal and equals ligatures."
+      }
+    },
+    {
+      "tag": "ss20",
+      "name": {
+        "zh": "Shift f horizontal stroke to x-height",
+        "en": "Shift f horizontal stroke to x-height"
+      },
+      "description": {
+        "zh": "将 f 的横笔画上移至 x 高度。",
+        "en": "Raises the horizontal stroke of f to x-height."
+      }
+    }
+  ],
+  "families": [
+    {
+      "name": "JetBrainsMono",
+      "isVariable": false,
+      "variableWeightRange": null,
+      "variableAxes": [],
+      "staticWeights": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800
+      ],
+      "styles": [
+        "normal",
+        "italic"
+      ],
+      "supportsFontFeatures": true,
+      "fontFeatureTags": [
+        "cv01",
+        "cv02",
+        "cv03",
+        "cv04",
+        "cv05",
+        "cv06",
+        "cv07",
+        "cv08",
+        "cv09",
+        "cv10",
+        "cv11",
+        "cv12",
+        "cv14",
+        "cv15",
+        "cv16",
+        "cv17",
+        "cv18",
+        "cv19",
+        "cv20",
+        "cv99",
+        "ss01",
+        "ss02",
+        "ss19",
+        "ss20"
+      ]
+    },
+    {
+      "name": "JetBrainsMonoVariable",
+      "isVariable": true,
+      "variableWeightRange": {
+        "min": 100,
+        "max": 800
+      },
+      "variableAxes": [],
+      "staticWeights": [],
+      "styles": [
+        "normal",
+        "italic"
+      ],
+      "supportsFontFeatures": true,
+      "fontFeatureTags": [
+        "cv01",
+        "cv02",
+        "cv03",
+        "cv04",
+        "cv05",
+        "cv06",
+        "cv07",
+        "cv08",
+        "cv09",
+        "cv10",
+        "cv11",
+        "cv12",
+        "cv14",
+        "cv15",
+        "cv16",
+        "cv17",
+        "cv18",
+        "cv19",
+        "cv20",
+        "cv99",
+        "ss01",
+        "ss02",
+        "ss19",
+        "ss20"
+      ]
+    }
+  ]
+}

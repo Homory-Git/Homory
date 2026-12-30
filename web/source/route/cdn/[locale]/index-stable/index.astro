@@ -1,0 +1,23 @@
+---
+import { LOCALES, type Locale } from '@locale';
+import { t } from '@localization';
+import AssetListPage from '@component/asset-list-page.astro';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+const title = `Homory · ${t('brand_cdn', locale)} · ${t('stable_title', locale)}`;
+const description = locale === 'en-US'
+  ? 'Homory stable asset list: directly linkable stable files by category, with search and load more.'
+  : 'Homory 稳态固定资源清单：按资源分类列出可直接引用的稳态固定资源，支持检索与加载更多。';
+---
+<AssetListPage
+  locale={locale}
+  kind="stable"
+  title={title}
+  description={description}
+  path="/index-stable/"
+  crumbLabel={t('brand_stable', locale)}
+  scriptId="script/cdn/list-stable.js"
+/>

@@ -1,0 +1,29 @@
+---
+import type { MarkdownHeading } from 'astro';
+import type { Locale } from '@locale';
+import BaseLayout from '@layout/base-layout.astro';
+import IconSprite from '@component/icon-sprite.astro';
+import TableOfContentsPanel from '@component/table-of-contents-panel.astro';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  path: string;
+  alternates?: Locale[];
+  headings: MarkdownHeading[];
+  crumbs?: { label: string; href: string }[];
+}
+const { locale, title, description, path, alternates, headings, crumbs } = Astro.props;
+---
+<BaseLayout locale={locale} title={title} description={description} path={path} alternates={alternates} crumbs={crumbs} componentStyles={['style/page/api.css']}>
+  <IconSprite />
+  <main class="container">
+    <section class="section">
+      <article class="doc">
+        <slot />
+      </article>
+    </section>
+  </main>
+  <TableOfContentsPanel headings={headings} locale={locale} />
+</BaseLayout>

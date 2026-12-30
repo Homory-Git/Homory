@@ -1,0 +1,23 @@
+---
+import { getEntry, render } from 'astro:content';
+import { LOCALES, type Locale } from '@locale';
+import DocumentLayout from '@layout/document-layout.astro';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+const doc = await getEntry('legalDocument', `privacy.${locale}`);
+if (!doc) throw new Error(`缺少隐私政策：privacy.${locale}`);
+const { Content, headings } = await render(doc);
+---
+<DocumentLayout
+  locale={locale}
+  title={doc.data.title}
+  description={doc.data.summary ?? doc.data.title}
+  path="/legal/privacy/"
+  alternates={[...LOCALES]}
+  headings={headings}
+>
+  <Content />
+</DocumentLayout>

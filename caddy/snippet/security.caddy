@@ -1,0 +1,15 @@
+(security-header) {
+	import csp-hash
+	header {
+		-Server
+		-X-Powered-By
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		Cross-Origin-Opener-Policy same-origin
+		Content-Security-Policy "default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' https://cdn.homory.com data:; font-src https://cdn.homory.com; style-src 'self' 'unsafe-inline' https://cdn.homory.com; script-src 'self' https://cdn.homory.com {vars.csp_hash}; connect-src 'self' https://cdn.homory.com"
+		defer
+	}
+}

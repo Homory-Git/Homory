@@ -1,0 +1,22 @@
+---
+import { getLocalizedPath, type Locale } from '@locale';
+import { t } from '@localization';
+import BaseLayout from '@layout/base-layout.astro';
+
+interface Props {
+  locale: Locale;
+  status: '404' | '500';
+}
+const { locale, status } = Astro.props;
+const titleKey = status === '404' ? 'not_found_title' : 'server_error_title';
+const bodyKey = status === '404' ? 'not_found_body' : 'server_error_body';
+---
+<BaseLayout locale={locale} title={t(titleKey, locale)} description={t(bodyKey, locale)} path={`/${status}/`} noindex>
+  <main class="hero">
+    <div class="container">
+      <h1>{t(titleKey, locale)}</h1>
+      <p>{t(bodyKey, locale)}</p>
+      <a class="btn btn-primary" href={getLocalizedPath(locale, '/')}>{t('back_home', locale)}</a>
+    </div>
+  </main>
+</BaseLayout>

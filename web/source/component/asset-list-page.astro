@@ -1,0 +1,58 @@
+---
+import { getLocalizedPath, type Locale } from '@locale';
+import { t } from '@localization';
+import CdnPageLayout from '@layout/cdn-page-layout.astro';
+
+interface Props {
+  locale: Locale;
+  kind: 'stable' | 'versioned';
+  title: string;
+  description: string;
+  path: string;
+  crumbLabel: string;
+  scriptId: string;
+}
+const { locale, kind, title, description, path, crumbLabel, scriptId } = Astro.props;
+const heading = t(kind === 'stable' ? 'stable_title' : 'versioned_title', locale);
+---
+<CdnPageLayout
+  locale={locale}
+  title={title}
+  description={description}
+  path={path}
+  scriptId={scriptId}
+  crumbs={[{ label: crumbLabel, href: getLocalizedPath(locale, path) }]}
+  componentStyles={['style/core/list.css']}
+>
+  <main class="container">
+    <section class="hero">
+      <h1>{heading}</h1>
+    </section>
+
+    <section class="section list-section">
+      <div class="list-body">
+        <div class="list-toolbar">
+          <div class="search-wrap" id="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+              <path d="M21 21l-6 -6" />
+            </svg>
+            <input class="search-input" id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder={t('font_search_placeholder', locale)} aria-label={t('search_aria', locale)} />
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            <button class="search-clear" id="search-clear" type="button" aria-label={t('search_clear', locale)} hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6l-12 12" />
+                <path d="M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="category-tabs" id="category-tabs" role="group" aria-label={t('category_aria', locale)} hidden></div>
+        <div class="list-panel" id="list-panel" hidden></div>
+        <div class="load-more-wrap" id="load-more-wrap" hidden>
+          <button class="btn btn-secondary" id="load-more" type="button">{t('load_more_plain', locale)}</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</CdnPageLayout>

@@ -1,0 +1,65 @@
+/* Variable fonts usage:
+:root { font-family: "OPPOSans", "OPPOSansA", "OPPOSansB", "OPPOSansC", sans-serif; }
+@supports (font-variation-settings: normal) {
+  :root { font-family: "OPPOSansVariable", "OPPOSansAVariable", "OPPOSansBVariable", "OPPOSansCVariable", sans-serif; font-optical-sizing: auto; }
+} */
+@font-face {
+  font-family: OPPOSansVariable;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("./oppo-sans/OPPOSansVariable-Core.woff2") format("woff2");
+  unicode-range: U+20-33D5, U+FB01-FFE5;
+}
+@font-face {
+  font-family: OPPOSansVariable;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("./oppo-sans/OPPOSansVariable.woff2") format("woff2");
+  unicode-range: U+4E00-9F9F;
+}
+@font-face {
+  font-family: OPPOSansAVariable;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("./oppo-sans/OPPOSansAVariable.woff2") format("woff2");
+  unicode-range: U+3918-4983, U+4E0F-9FA0, U+20CD0-25ED7;
+}
+@font-face {
+  font-family: OPPOSansBVariable;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("./oppo-sans/OPPOSansBVariable.woff2") format("woff2");
+}
+@font-face {
+  font-family: OPPOSansCVariable;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("./oppo-sans/OPPOSansCVariable.woff2") format("woff2");
+}
+
+/* static fonts */
+@font-face { font-family: "OPPOSans"; font-weight: 300; font-display: swap; src: url("./oppo-sans/OPPOSans-Core-Light.woff2") format("woff2"); unicode-range: U+20-33D5, U+FB01-FFE5; }
+@font-face { font-family: "OPPOSans"; font-weight: 400; font-display: swap; src: url("./oppo-sans/OPPOSans-Core-Regular.woff2") format("woff2"); unicode-range: U+20-33D5, U+FB01-FFE5; }
+@font-face { font-family: "OPPOSans"; font-weight: 500; font-display: swap; src: url("./oppo-sans/OPPOSans-Core-Medium.woff2") format("woff2"); unicode-range: U+20-33D5, U+FB01-FFE5; }
+@font-face { font-family: "OPPOSans"; font-weight: 600; font-display: swap; src: url("./oppo-sans/OPPOSans-Core-SemiBold.woff2") format("woff2"); unicode-range: U+20-33D5, U+FB01-FFE5; }
+@font-face { font-family: "OPPOSans"; font-weight: 700; font-display: swap; src: url("./oppo-sans/OPPOSans-Core-Bold.woff2") format("woff2"); unicode-range: U+20-33D5, U+FB01-FFE5; }
+@font-face { font-family: "OPPOSans"; font-weight: 300; font-display: swap; src: url("./oppo-sans/OPPOSans-Light.woff2") format("woff2"); unicode-range: U+4E00-9F9F; }
+@font-face { font-family: "OPPOSans"; font-weight: 400; font-display: swap; src: url("./oppo-sans/OPPOSans-Regular.woff2") format("woff2"); unicode-range: U+4E00-9F9F; }
+@font-face { font-family: "OPPOSans"; font-weight: 500; font-display: swap; src: url("./oppo-sans/OPPOSans-Medium.woff2") format("woff2"); unicode-range: U+4E00-9F9F; }
+@font-face { font-family: "OPPOSans"; font-weight: 600; font-display: swap; src: url("./oppo-sans/OPPOSans-SemiBold.woff2") format("woff2"); unicode-range: U+4E00-9F9F; }
+@font-face { font-family: "OPPOSans"; font-weight: 700; font-display: swap; src: url("./oppo-sans/OPPOSans-Bold.woff2") format("woff2"); unicode-range: U+4E00-9F9F; }
+@font-face { font-family: "OPPOSansA"; font-weight: 300; font-display: swap; src: url("./oppo-sans/OPPOSansA-Light.woff2") format("woff2"); unicode-range: U+3918-4983, U+4E0F-9FA0, U+20CD0-25ED7; }
+@font-face { font-family: "OPPOSansA"; font-weight: 400; font-display: swap; src: url("./oppo-sans/OPPOSansA-Regular.woff2") format("woff2"); unicode-range: U+3918-4983, U+4E0F-9FA0, U+20CD0-25ED7; }
+@font-face { font-family: "OPPOSansA"; font-weight: 500; font-display: swap; src: url("./oppo-sans/OPPOSansA-Medium.woff2") format("woff2"); unicode-range: U+3918-4983, U+4E0F-9FA0, U+20CD0-25ED7; }
+@font-face { font-family: "OPPOSansA"; font-weight: 600; font-display: swap; src: url("./oppo-sans/OPPOSansA-SemiBold.woff2") format("woff2"); unicode-range: U+3918-4983, U+4E0F-9FA0, U+20CD0-25ED7; }
+@font-face { font-family: "OPPOSansA"; font-weight: 700; font-display: swap; src: url("./oppo-sans/OPPOSansA-Bold.woff2") format("woff2"); unicode-range: U+3918-4983, U+4E0F-9FA0, U+20CD0-25ED7; }
+@font-face { font-family: "OPPOSansB"; font-weight: 300; font-display: swap; src: url("./oppo-sans/OPPOSansB-Light.woff2") format("woff2"); }
+@font-face { font-family: "OPPOSansB"; font-weight: 400; font-display: swap; src: url("./oppo-sans/OPPOSansB-Regular.woff2") format("woff2"); }
+@font-face { font-family: "OPPOSansB"; font-weight: 500; font-display: swap; src: url("./oppo-sans/OPPOSansB-Medium.woff2") format("woff2"); }
+@font-face { font-family: "OPPOSansB"; font-weight: 600; font-display: swap; src: url("./oppo-sans/OPPOSansB-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "OPPOSansB"; font-weight: 700; font-display: swap; src: url("./oppo-sans/OPPOSansB-Bold.woff2") format("woff2"); }
+@font-face { font-family: "OPPOSansC"; font-weight: 300; font-display: swap; src: url("./oppo-sans/OPPOSansC-Light.woff2") format("woff2"); }
+@font-face { font-family: "OPPOSansC"; font-weight: 400; font-display: swap; src: url("./oppo-sans/OPPOSansC-Regular.woff2") format("woff2"); }
+@font-face { font-family: "OPPOSansC"; font-weight: 500; font-display: swap; src: url("./oppo-sans/OPPOSansC-Medium.woff2") format("woff2"); }
+@font-face { font-family: "OPPOSansC"; font-weight: 600; font-display: swap; src: url("./oppo-sans/OPPOSansC-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "OPPOSansC"; font-weight: 700; font-display: swap; src: url("./oppo-sans/OPPOSansC-Bold.woff2") format("woff2"); }

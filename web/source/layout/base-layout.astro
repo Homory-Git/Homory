@@ -1,0 +1,110 @@
+---
+import { DEFAULT_LOCALE, LOCALES, LOCALE_META, getLocalizedPath, type Locale } from '@locale';
+import { t } from '@localization';
+import { loadCdnManifest } from '@data/loader';
+import { resolveAsset } from '@data/resolve';
+import { CDN_ORIGIN, SITE_REGISTRY, resolveSiteId } from '@config/site';
+import ThemeBootstrap from '@component/theme-bootstrap.astro';
+import SiteHeader from '@component/site-header.astro';
+import SiteFooter from '@component/site-footer.astro';
+import CdnLabels from '@component/cdn-label.astro';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  path: string;
+  alternates?: Locale[] | undefined;
+  noindex?: boolean;
+  crumbs?: { label: string; href: string }[] | undefined;
+  bodyDataFont?: string | undefined;
+  componentStyles?: readonly string[] | undefined;
+}
+const {
+  locale, title, description, path, alternates = [locale], noindex = false, crumbs, bodyDataFont,
+  componentStyles = [],
+} = Astro.props;
+
+const site = SITE_REGISTRY[resolveSiteId(process.env.SITE)];
+const manifest = loadCdnManifest();
+const canonical = new URL(getLocalizedPath(locale, path), site.origin).href;
+const defaultHref = new URL(getLocalizedPath(DEFAULT_LOCALE, path), site.origin).href;
+const styleId = [
+  'font/inter.css', 'font/jetbrains-mono.css', 'font/oppo-sans.css',
+  'style/core/token.css', 'style/core/layout.css', 'style/core/home.css',
+  ...componentStyles,
+  `style/page/${site.id}.css`,
+];
+const styles = [...new Set(styleId)].map((id) => resolveAsset(manifest, id, CDN_ORIGIN));
+const ogImage = `${CDN_ORIGIN}/og-image.png`;
+const ogLocale = (value: Locale): string => (value === 'zh-Hans-CN' ? 'zh_CN' : 'en_US');
+/** 首屏仅预加载主拉丁变量字体，避免在无需代码/中文页面预加载额外大字体 */
+const preloadFonts = [resolveAsset(manifest, 'font/inter/InterVariable.woff2', CDN_ORIGIN)];
+---
+<!doctype html>
+<html lang={locale} dir={LOCALE_META[locale].dir} data-site={site.id} data-cdn-origin={CDN_ORIGIN}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#ffffff" id="meta-theme" />
+  {!noindex && <link rel="canonical" href={canonical} />}
+  {!noindex && alternates.map((l) => (
+    <link rel="alternate" hreflang={l} href={new URL(getLocalizedPath(l, path), site.origin).href} />
+  ))}
+  {!noindex && <link rel="alternate" hreflang="x-default" href={defaultHref} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={t(site.brandKey, locale)} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:locale" content={ogLocale(locale)} />
+  {LOCALES.filter((item) => item !== locale).map((item) => (
+    <meta property="og:locale:alternate" content={ogLocale(item)} />
+  ))}
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={title} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="twitter:image:alt" content={title} />
+  <link rel="icon" href={`${CDN_ORIGIN}/favicon.ico`} sizes="any" />
+  <link rel="icon" type="image/svg+xml" href={`${CDN_ORIGIN}/favicon.svg`} />
+  <link rel="icon" type="image/png" sizes="16x16" href={`${CDN_ORIGIN}/favicon-16.png`} />
+  <link rel="icon" type="image/png" sizes="32x32" href={`${CDN_ORIGIN}/favicon-32.png`} />
+  <link rel="icon" type="image/png" sizes="48x48" href={`${CDN_ORIGIN}/favicon-48.png`} />
+  <link rel="icon" type="image/png" sizes="96x96" href={`${CDN_ORIGIN}/favicon-96.png`} />
+  <link rel="icon" type="image/png" sizes="192x192" href={`${CDN_ORIGIN}/favicon-192.png`} />
+  <link rel="icon" type="image/png" sizes="512x512" href={`${CDN_ORIGIN}/favicon-512.png`} />
+  <link rel="apple-touch-icon" sizes="180x180" href={`${CDN_ORIGIN}/favicon-180.png`} />
+  <link rel="manifest" href="/app.webmanifest" />
+  <link rel="preconnect" href={CDN_ORIGIN} crossorigin />
+  {preloadFonts.map(({ href }) => (
+    <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+  ))}
+  <ThemeBootstrap />
+  {/* 跨文档视图过渡：等待页头解析完成再绘制，避免过渡到空白或无样式快照 */}
+  <link rel="expect" href="#site-header" blocking="render" />
+  {styles.map(({ href, integrity }) => (
+    <link rel="stylesheet" href={href} integrity={integrity} crossorigin="anonymous" />
+  ))}
+</head>
+<body data-font={bodyDataFont}>
+  <SiteHeader locale={locale} path={path} crumbs={crumbs} />
+  <slot />
+  <SiteFooter locale={locale} />
+  {site.id === 'cdn' && <CdnLabels locale={locale} />}
+  <script>
+    if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js', { scope: '/' });
+    }
+  </script>
+</body>
+</html>

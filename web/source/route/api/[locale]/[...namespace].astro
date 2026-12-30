@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from 'astro:content';
+import { LOCALES, getLocalizedPath, type Locale } from '@locale';
+import { t } from '@localization';
+import { resolveSiteId } from '@config/site';
+import DocumentLayout from '@layout/document-layout.astro';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('apiDocument');
+  return LOCALES.flatMap((locale) =>
+    docs
+      .filter((doc) => doc.data.locale === locale)
+      .map((doc) => {
+        // id 形如 "<namespace>/index.<locale>"；根文档为 "index.<locale>"
+        const namespace = doc.id.replace(new RegExp(`/?index\\.${locale}$`), '').replace(/\/+$/, '');
+        if (namespace === '') return null;
+        return { params: { locale, namespace }, props: { doc, locale, path: `/${namespace}/` } };
+      })
+      .filter((item) => item !== null),
+  );
+}
+
+const { doc, locale, path } = Astro.props;
+const { Content, headings } = await render(doc);
+const site = resolveSiteId(process.env.SITE);
+const title = `${t(`title_${site}`, locale as Locale)} · ${doc.data.title}`;
+const segments = path.split('/').filter(Boolean);
+const crumbs = segments.map((segment, index) => ({
+  label: segment,
+  href: getLocalizedPath(locale as Locale, `/${segments.slice(0, index + 1).join('/')}/`),
+}));
+---
+<DocumentLayout
+  locale={locale}
+  title={title}
+  description={doc.data.summary ?? doc.data.title}
+  path={path}
+  alternates={[...LOCALES]}
+  headings={headings}
+  crumbs={crumbs}
+>
+  <Content />
+</DocumentLayout>

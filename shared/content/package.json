@@ -1,0 +1,9 @@
+{
+  "name": "@homory/content",
+  "type": "module",
+  "scripts": {
+    "check": "node script/check-content-pairing.mjs",
+    "sync": "node script/sync-openapi.mjs",
+    "sync:check": "node script/sync-openapi.mjs --check"
+  }
+}

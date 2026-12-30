@@ -1,0 +1,38 @@
+---
+import { t } from '@localization';
+import type { Locale } from '@locale';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+interface Props {
+  headings: Heading[];
+  locale: Locale;
+}
+const { headings, locale } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const label = t('table_of_contents', locale);
+---
+{items.length > 0 && (
+  <div class="toc" data-toc>
+    <nav class="toc-panel" id="toc-panel" data-toc-panel hidden aria-label={label}>
+      <div class="toc-title">{label}</div>
+      <ul class="toc-list">
+        {items.map((h) => (
+          <li class={`toc-item ${h.depth === 3 ? 'toc-h3' : ''}`}>
+            <a href={`#${h.slug}`}>{h.text}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <button class="toc-button" type="button" data-toc-toggle aria-label={label} aria-controls="toc-panel" aria-expanded="false">
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 6h13M8 12h13M8 18h13" />
+        <path d="M3 6h.01M3 12h.01M3 18h.01" />
+      </svg>
+    </button>
+  </div>
+)}
+<script src="../script/document-table-of-contents.ts"></script>

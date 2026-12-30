@@ -1,0 +1,83 @@
+[中文](LICENSE) | [English](LICENSE.en-US)
+
+Homory Commercial License
+
+Effective Date: January 1, 2027
+
+Copyright 2027 Junwei Ling (homory@homory.cloud)
+All Rights Reserved.
+
+---
+
+I. Definitions
+
+1. "Software": refers to the software named Homory developed and released by Junwei Ling, together with its related documentation, updates, and derivative versions.
+2. "Deployment": refers to installing, running, configuring, or loading all or any part of the Software in any computing environment by any means, including but not limited to:
+   - Cloud ECS (Elastic Compute Service) instances;
+   - Any form of container environment (including but not limited to Docker, Kubernetes, and container cloud services);
+   - Any other cloud server, virtual machine, or physical server.
+3. "Commercial License": refers to the formal authorization issued by the Licensor and obtained by the Licensee through purchase, permitting it to deploy and use the Software within the agreed scope.
+4. "Licensor": refers to Junwei Ling.
+5. "Licensee": refers to the individual or organization that obtains the right to use the Software.
+
+---
+
+II. Scope of License
+
+1. Without a Commercial License, you may use the Software solely for personal study, research, or non-production internal testing purposes.
+2. Once you deploy the Software in any of the environments listed in Definition 2 above (whether a testing, staging, or production environment), such use shall be deemed commercial use, and **you must obtain a valid Commercial License from the Licensor in advance**.
+
+---
+
+III. Usage Restrictions
+
+Without a valid Commercial License, you shall not:
+
+1. deploy the Software on any ECS instance or in any container environment to provide services externally;
+2. use the Software for any commercial purpose or in any scenario that generates commercial revenue;
+3. reverse engineer, decompile, or disassemble the Software (except as expressly permitted by law);
+4. remove, alter, or conceal any copyright notice, license information, or identification contained in the Software;
+5. redistribute, resell, rent, or transfer the Software to any third party.
+
+---
+
+IV. Obtaining a Commercial License
+
+1. To purchase a Commercial License, please contact the Licensor through any of the following means:
+   - Contact person: Junwei Ling
+   - Email: homory@homory.cloud
+   - Phone: 15161520400
+   - Website: https://homory.com/
+2. The specific terms of the Commercial License (including the license term, number of deployments, and fees) shall be governed by the license agreement signed by both parties or the formal authorization document issued by the Licensor.
+
+---
+
+V. Liability for Breach
+
+If the Licensee breaches any term of this License, the Licensor is entitled to:
+
+1. require the Licensee to immediately cease using the Software;
+2. require the Licensee to purchase the corresponding Commercial License or pay the applicable fees;
+3. pursue the Licensee's legal liability and claim compensation for the losses arising therefrom.
+
+---
+
+VI. Disclaimer
+
+The Software is provided "as is". The Licensor makes no warranties, express or implied, with respect to the Software, including but not limited to any implied warranty of merchantability or fitness for a particular purpose. To the maximum extent permitted by applicable law, the Licensor shall not be liable for any direct, indirect, incidental, or consequential losses arising from the use of, or inability to use, the Software.
+
+---
+
+VII. Miscellaneous
+
+1. This License shall be governed by the laws of the People's Republic of China.
+2. Any dispute arising out of or in connection with this License shall first be resolved through friendly consultation between the parties; if no settlement is reached, either party may bring an action before the people's court having jurisdiction at the Licensor's place of domicile.
+3. The Licensor reserves the right to update this License, and the updated version will be published through official channels.
+
+---
+
+If you have any questions about this License, please contact:
+Junwei Ling
+Email: homory@homory.cloud
+Phone: 15161520400
+Website: https://homory.com/

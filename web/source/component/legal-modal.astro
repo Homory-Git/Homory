@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { Locale } from '@locale';
+import { t } from '@localization';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const docs = await getCollection('legalDocument', (doc) => doc.data.locale === locale && doc.id.startsWith('convention'));
+const rendered = await Promise.all(docs.map(async (doc) => ({ doc, body: await render(doc) })));
+---
+<div class="modal" data-legal-modal hidden>
+  <div class="modal-backdrop" data-close-modal aria-hidden="true"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="modal-head">
+      <h2 id="legal-modal-title">{t('convention_title', locale)}</h2>
+      <button class="modal-close" type="button" data-close-modal aria-label={t('dlg_close', locale)}>×</button>
+    </div>
+    <div class="modal-body">
+      {rendered.map(({ body }) => {
+        const Content = body.Content;
+        return <Content />;
+      })}
+    </div>
+  </div>
+</div>
+<script src="../script/legal-modal.ts"></script>

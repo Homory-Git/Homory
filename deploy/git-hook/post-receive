@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# 源文件：deploy/git-hook/post-receive
+# 安装：install -m 0755 deploy/git-hook/post-receive /opt/git/Homory.git/hooks/post-receive
+set -euo pipefail
+export PATH=/usr/local/bin:/usr/bin:/bin
+
+LOG=/var/log/homory/deploy.log
+ZERO=0000000000000000000000000000000000000000
+mkdir -p "$(dirname "$LOG")"
+
+while read -r oldrev newrev refname; do
+  if [ "$refname" != "refs/heads/main" ]; then
+    continue
+  fi
+  if [ "$newrev" = "$ZERO" ]; then
+    continue
+  fi
+  printf '%s accept %s %s\n' "$(date -Is)" "$refname" "$newrev" >>"$LOG"
+  # 立即返回：构建在独立 unit 中执行，push 客户端不会被阻塞或超时中断
+  systemctl start --no-block "homory-deploy@${newrev}.service"
+done

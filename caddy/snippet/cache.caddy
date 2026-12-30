@@ -1,0 +1,53 @@
+(cache-policy) {
+	@negotiate path / /set-locale
+	@service_worker path /service-worker.js
+	@proxy path_regexp proxy ^/(?:api|app)(?:/|$)
+	@immutable path_regexp immutable (?:\.[0-9a-f]{10}\.(?:css|js|woff2|png|svg|webp|json|ico)$|^/_astro/|^/json/)
+	@data path /data.json /manifest.json /asset.json /sitemap.xml
+	@manifest path /app.webmanifest
+	@stable path /favicon.ico /favicon.svg /favicon-16.png /favicon-32.png /favicon-48.png /favicon-96.png /favicon-180.png /favicon-192.png /favicon-512.png /favicon-192-maskable.png /favicon-512-maskable.png /og-image.png /filling.png /app.webmanifest /robots.txt
+	@html path_regexp html ^/(?:zh-Hans-CN|en-US)(?:/|$)
+	@fallback {
+		not path / /set-locale /service-worker.js /data.json /manifest.json /asset.json /sitemap.xml /app.webmanifest /robots.txt /favicon.ico /favicon.svg /favicon-16.png /favicon-32.png /favicon-48.png /favicon-96.png /favicon-180.png /favicon-192.png /favicon-512.png /favicon-192-maskable.png /favicon-512-maskable.png /og-image.png /filling.png
+		not path_regexp f_immutable (?:\.[0-9a-f]{10}\.(?:css|js|woff2|png|svg|webp|json|ico)$|^/_astro/|^/json/)
+		not path_regexp f_html ^/(?:zh-Hans-CN|en-US)(?:/|$)
+		not path_regexp f_proxy ^/(?:api|app)(?:/|$)
+	}
+
+	header @negotiate {
+		Cache-Control "private, no-store"
+		defer
+	}
+	header @proxy {
+		Cache-Control "no-store"
+		defer
+	}
+	header @service_worker {
+		Cache-Control "no-cache"
+		defer
+	}
+	header @immutable {
+		Cache-Control "public, max-age=31536000, immutable"
+		defer
+	}
+	header @data {
+		Cache-Control "public, max-age=60, must-revalidate"
+		defer
+	}
+	header @stable {
+		Cache-Control "public, max-age=86400"
+		defer
+	}
+	header @manifest {
+		Content-Type "application/manifest+json; charset=utf-8"
+		defer
+	}
+	header @html {
+		Cache-Control "public, max-age=300, must-revalidate"
+		defer
+	}
+	header @fallback {
+		Cache-Control "no-cache"
+		defer
+	}
+}

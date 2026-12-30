@@ -1,0 +1,39 @@
+---
+import { LOCALES, getLocalizedPath, type Locale } from '@locale';
+import { t } from '@localization';
+import { loadCdnManifest, loadPortalCatalog } from '@data/loader';
+import { resolveAsset } from '@data/resolve';
+import { CDN_ORIGIN } from '@config/site';
+import CatalogPageLayout from '@layout/catalog-page-layout.astro';
+import CatalogGrid from '@component/catalog-grid.astro';
+import FlowDiagram from '@component/flow-diagram.astro';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+const catalog = loadPortalCatalog();
+const manifest = loadCdnManifest();
+const items = catalog.portal.map((item) => ({
+  id: item.id,
+  name: item.name[locale] ?? item.name['zh-Hans-CN'],
+  subtitle: item.subtitle[locale] ?? item.subtitle['zh-Hans-CN'],
+  tags: item.tags.map((tag) => tag[locale] ?? tag['zh-Hans-CN']),
+  path: item.host ?? new URL(item.url).host,
+  href: item.url.startsWith('https://') ? item.url : getLocalizedPath(locale, item.url),
+  iconHref: resolveAsset(manifest, item.icon, CDN_ORIGIN).href,
+  external: item.url.startsWith('https://'),
+}));
+---
+<CatalogPageLayout
+  locale={locale}
+  title={t('title_www', locale)}
+  description={t('desc_www', locale)}
+  path="/"
+  hero={t('hero_www', locale)}
+  alternates={[...LOCALES]}
+  sectionId="sites"
+>
+  <CatalogGrid items={items} variant="site" locale={locale} />
+  {catalog.flow && <FlowDiagram slot="after" locale={locale} flow={catalog.flow} />}
+</CatalogPageLayout>

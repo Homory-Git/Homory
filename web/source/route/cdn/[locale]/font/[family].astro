@@ -1,0 +1,210 @@
+---
+import { LOCALES, getLocalizedPath, type Locale } from '@locale';
+import { t } from '@localization';
+import CdnPageLayout from '@layout/cdn-page-layout.astro';
+import fontIndex from '@asset/json/core/font/index.json';
+import interData from '@asset/json/core/font/inter/inter.json';
+import jetbrainsData from '@asset/json/core/font/jetbrains-mono/jetbrains-mono.json';
+import oppoSansData from '@asset/json/core/font/oppo-sans/oppo-sans.json';
+
+const FONT_DATA = {
+  inter: interData,
+  'jetbrains-mono': jetbrainsData,
+  'oppo-sans': oppoSansData,
+} as const;
+
+const DISPLAY_NAMES: Record<string, string> = {
+  inter: 'Inter',
+  'jetbrains-mono': 'JetBrains Mono',
+  'oppo-sans': 'OPPO Sans',
+};
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) => Object.keys(fontIndex).map((family) => ({
+    params: { locale, family },
+    props: { locale, family },
+  })));
+}
+const { locale, family } = Astro.props as { locale: Locale; family: keyof typeof FONT_DATA };
+const data = FONT_DATA[family];
+const display = DISPLAY_NAMES[family] ?? family;
+const title = `Homory · ${t('brand_cdn', locale)} · ${t('brand_font', locale)} - ${display}`;
+const description = locale === 'en-US'
+  ? `${display} · Key information about this typeface family.`
+  : `${display} · 该字体家族的关键信息。`;
+
+type LocalizedValue = { zh?: string; en?: string } | string | null | undefined;
+const dataLocale = locale === 'en-US' ? 'en' : 'zh';
+const tr = (value: LocalizedValue): string => {
+  if (value === null || value === undefined) return '';
+  if (typeof value !== 'object') return String(value);
+  const picked = value[dataLocale] ?? value.en ?? value.zh;
+  return picked ?? '';
+};
+const weightRange = (range: { min: number; max: number } | null | undefined): string =>
+  range ? `${range.min}–${range.max}` : '—';
+const staticWeights = (weights: readonly number[] | undefined): string => {
+  if (!weights || weights.length === 0) return '—';
+  return `${weights[0]}–${weights[weights.length - 1]}`;
+};
+const yesNo = (value: boolean): string => (value ? t('detail_yes', locale) : t('detail_no', locale));
+const supported = (value: boolean): string =>
+  (value ? t('detail_supported', locale) : t('detail_not_supported', locale));
+const stylesText = (styles: readonly string[] | undefined): string => {
+  if (!styles || styles.length === 0) return '—';
+  return styles
+    .map((style) => {
+      if (style === 'normal') return t('detail_style_normal', locale);
+      if (style === 'italic') return t('detail_style_italic', locale);
+      return style;
+    })
+    .join(locale === 'en-US' ? ', ' : '、');
+};
+const tagsText = (tags: readonly string[] | undefined): string =>
+  (tags && tags.length > 0 ? tags.join(', ') : t('detail_tags_none', locale));
+
+const overview = [
+  { label: t('detail_font_id', locale), value: data.font },
+  { label: t('detail_type', locale), value: data.type === 'cjk' ? t('detail_type_cjk', locale) : t('detail_type_latin', locale) },
+  { label: t('detail_variable', locale), value: yesNo(data.isVariable) },
+  { label: t('detail_weight_range', locale), value: weightRange(data.variableWeightRange) },
+  { label: t('detail_static_weights', locale), value: staticWeights(data.staticWeights) },
+  { label: t('detail_font_features', locale), value: supported(data.supportsFontFeatures) },
+];
+const features = data.fontFeatures ?? [];
+const families = data.families.map((item) => ({
+  name: item.name,
+  variable: yesNo(item.isVariable),
+  range: weightRange(item.variableWeightRange),
+  staticWeights: staticWeights(item.staticWeights),
+  styles: stylesText(item.styles),
+  features: supported(item.supportsFontFeatures),
+  tags: tagsText(item.fontFeatureTags),
+}));
+---
+<CdnPageLayout
+  locale={locale}
+  title={title}
+  description={description}
+  path={`/font/${family}/`}
+  bodyDataFont={family}
+  crumbs={[
+    { label: t('brand_font', locale), href: getLocalizedPath(locale, '/font/') },
+    { label: display, href: getLocalizedPath(locale, `/font/${family}/`) },
+  ]}
+  componentStyles={['style/core/font.css']}
+>
+  <main class="container">
+    <section class="hero">
+      <h1>{display}</h1>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="section-head">
+        <h2><svg class="ui-icon" aria-hidden="true"><use href="#i-list" /></svg><span>{t('overview_title', locale)}</span></h2>
+        <p>{t('overview_desc', locale)}</p>
+      </div>
+      <div class="spec-grid" id="overview-grid">
+        {overview.map((item) => (
+          <div class="spec-card">
+            <div class="spec-card-label">{item.label}</div>
+            <div class="spec-card-value">{item.value}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <h2><svg class="ui-icon" aria-hidden="true"><use href="#i-sparkles" /></svg><span>{t('features_title', locale)}</span></h2>
+        <p>{t('features_desc', locale)}</p>
+      </div>
+      <div id="feature-wrap">
+        {features.length === 0 ? (
+          <p class="section-note">{t('features_empty', locale)}</p>
+        ) : (
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>{t('th_tag', locale)}</th><th>{t('th_name', locale)}</th><th>{t('th_desc', locale)}</th></tr>
+              </thead>
+              <tbody>
+                {features.map((feature) => (
+                  <tr>
+                    <td class="tag-cell">{feature.tag}</td>
+                    <td class="name-cell">{tr(feature.name)}</td>
+                    <td>{tr(feature.description)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <section class="section" id="families">
+      <div class="section-head">
+        <h2><svg class="ui-icon" aria-hidden="true"><use href="#i-stack" /></svg><span>{t('families_title', locale)}</span></h2>
+        <p>{t('families_desc', locale)}</p>
+      </div>
+      <div id="family-table-wrap">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>{t('th_family', locale)}</th><th>{t('th_variable', locale)}</th><th>{t('th_range', locale)}</th>
+                <th>{t('th_static', locale)}</th><th>{t('th_styles', locale)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {families.map((item) => (
+                <tr>
+                  <td class="name-cell">{item.name}</td><td>{item.variable}</td><td>{item.range}</td>
+                  <td>{item.staticWeights}</td><td>{item.styles}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="family-grid" id="family-grid">
+        {families.map((item) => (
+          <article class="family-card">
+            <h3>{item.name}</h3>
+            <p class="family-kind">{item.variable} · {item.range}</p>
+            <div class="detail-row"><span class="detail-label">{t('d_variable', locale)}</span><span class="detail-value">{item.variable}</span></div>
+            <div class="detail-row"><span class="detail-label">{t('d_range', locale)}</span><span class="detail-value">{item.range}</span></div>
+            <div class="detail-row"><span class="detail-label">{t('d_static', locale)}</span><span class="detail-value">{item.staticWeights}</span></div>
+            <div class="detail-row"><span class="detail-label">{t('d_styles', locale)}</span><span class="detail-value">{item.styles}</span></div>
+            <div class="detail-row"><span class="detail-label">{t('d_features', locale)}</span><span class="detail-value">{item.features}</span></div>
+            <div class="detail-row"><span class="detail-label">{t('d_tags', locale)}</span><span class="detail-value">{item.tags}</span></div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" id="showcase">
+      <div class="section-head">
+        <h2><svg class="ui-icon" aria-hidden="true"><use href="#i-typography" /></svg><span>{t('showcase_title', locale)}</span></h2>
+        <p>{t('showcase_desc', locale)}</p>
+      </div>
+      <div class="showcase-stage">
+        <p class="showcase-wordmark">{display}</p>
+        <p class="showcase-pangram">The quick brown fox jumps over the lazy dog.</p>
+        <p class="showcase-charset">0123456789 — ! ? @ &amp; % # * ( ) [ ] { }</p>
+        <div class="showcase-weights" aria-label={t('aria_weights', locale)}>
+          <span class="fw-100">Aa 100</span>
+          <span class="fw-200">Aa 200</span>
+          <span class="fw-300">Aa 300</span>
+          <span class="fw-400">Aa 400</span>
+          <span class="fw-500">Aa 500</span>
+          <span class="fw-600">Aa 600</span>
+          <span class="fw-700">Aa 700</span>
+          <span class="fw-800">Aa 800</span>
+          <span class="fw-900">Aa 900</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</CdnPageLayout>

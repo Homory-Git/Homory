@@ -1,0 +1,19 @@
+---
+import { t } from '@localization';
+import { resolveSiteId, SITE_REGISTRY } from '@config/site';
+
+const site = SITE_REGISTRY[resolveSiteId(process.env.SITE)];
+const target = '/zh-Hans-CN/';
+const canonical = `${site.origin}${target}`;
+const title = t(site.brandKey, 'zh-Hans-CN');
+---
+<!doctype html>
+<html lang="zh-Hans-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="refresh" content={`0; url=${target}`} />
+  <link rel="canonical" href={canonical} />
+  <title>{title}</title>
+</head>
+<body><a href="/zh-Hans-CN/">{title}</a></body>
+</html>

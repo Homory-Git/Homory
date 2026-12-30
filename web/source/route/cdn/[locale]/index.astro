@@ -1,0 +1,112 @@
+---
+import { LOCALES, getLocalizedPath, type Locale } from '@locale';
+import { t } from '@localization';
+import { loadCdnHomeData, loadCdnManifest } from '@data/loader';
+import { resolveAsset } from '@data/resolve';
+import { CDN_ORIGIN } from '@config/site';
+import BaseLayout from '@layout/base-layout.astro';
+import IconSprite from '@component/icon-sprite.astro';
+import CatalogGrid from '@component/catalog-grid.astro';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+const home = loadCdnHomeData();
+const manifest = loadCdnManifest();
+const resources = home.resource.map((item) => ({
+  id: item.id,
+  name: item.name[locale] ?? t(item.id === 'font' ? 'brand_font' : 'brand_icon', locale),
+  subtitle: item.id === 'font' ? t('cdn_card_font_desc', locale) : t('cdn_card_icon_desc', locale),
+  tags: [item.id === 'font' ? t('tag_font_families', locale) : t('tag_icon_sets', locale)],
+  path: item.url,
+  href: getLocalizedPath(locale, item.url),
+  iconHref: resolveAsset(manifest, item.icon, CDN_ORIGIN).href,
+}));
+const versionedCode = `const manifest = await fetch(
+  "${CDN_ORIGIN}/manifest.json"
+).then((r) => r.json());
+
+manifest.entries["font/inter.css"].path`;
+const stableCode = `${CDN_ORIGIN}/favicon.ico
+${CDN_ORIGIN}/favicon.svg
+${CDN_ORIGIN}/favicon-16.png
+${CDN_ORIGIN}/favicon-180.png
+${CDN_ORIGIN}/favicon-512.png`;
+---
+<BaseLayout
+  locale={locale}
+  title={t('title_cdn', locale)}
+  description={t('desc_cdn', locale)}
+  path="/"
+  alternates={[...LOCALES]}
+>
+  <IconSprite />
+  <main class="container">
+    <section class="hero">
+      <h1>{t('hero_cdn', locale)}</h1>
+      <p class="hero-desc">{t('hero_cdn_desc', locale)}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#resource">
+          <span>{t('resource_title', locale)}</span>
+          <svg class="ui-icon ui-link" aria-hidden="true"><use href="#i-link" /></svg>
+        </a>
+        <a class="btn btn-secondary" href="#usage">
+          <span>{t('guide_title', locale)}</span>
+          <svg class="ui-icon ui-link" aria-hidden="true"><use href="#i-link" /></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="resource">
+      <div class="section-head">
+        <h2><svg class="ui-icon" aria-hidden="true"><use href="#i-cards" /></svg><span>{t('resource_title', locale)}</span></h2>
+        <p>{t('resource_desc', locale)}</p>
+      </div>
+      <CatalogGrid items={resources} locale={locale} />
+    </section>
+
+    <section class="section" id="usage">
+      <div class="section-head">
+        <h2><svg class="ui-icon" aria-hidden="true"><use href="#i-code" /></svg><span>{t('guide_title', locale)}</span></h2>
+        <p>{t('usage_desc', locale)}</p>
+      </div>
+      <div class="usage-grid">
+        <article class="usage-card">
+          <div class="usage-card-header">
+            <span class="usage-card-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-brand-git" /></svg></span>
+            <div class="usage-card-title">
+              <h3 class="usage-card-name">{t('usage_versioned_title', locale)}</h3>
+              <p class="usage-card-step">01</p>
+            </div>
+          </div>
+          <p class="usage-desc">{t('usage_versioned_desc', locale)}</p>
+          <pre class="code-block"><code>{versionedCode}</code></pre>
+          <div class="usage-card-footer">
+            <a class="btn btn-secondary btn-sm" href={getLocalizedPath(locale, '/index-versioned/')}>
+              <span>{t('usage_versioned_link', locale)}</span>
+              <svg class="ui-icon ui-link" aria-hidden="true"><use href="#i-link" /></svg>
+            </a>
+          </div>
+        </article>
+        <article class="usage-card">
+          <div class="usage-card-header">
+            <span class="usage-card-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-link-check" /></svg></span>
+            <div class="usage-card-title">
+              <h3 class="usage-card-name">{t('usage_stable_title', locale)}</h3>
+              <p class="usage-card-step">02</p>
+            </div>
+          </div>
+          <p class="usage-desc">{t('usage_stable_desc', locale)}</p>
+          <pre class="code-block"><code>{stableCode}</code></pre>
+          <div class="usage-card-footer">
+            <a class="btn btn-secondary btn-sm" href={getLocalizedPath(locale, '/index-stable/')}>
+              <span>{t('usage_stable_link', locale)}</span>
+              <svg class="ui-icon ui-link" aria-hidden="true"><use href="#i-link" /></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

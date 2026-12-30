@@ -1,0 +1,16 @@
+/* Landing / SiteChrome 模块样式转为全局类 */
+.hero h1 {
+  text-wrap: balance;
+}
+
+.hero-desc {
+  white-space: pre-line;
+}
+
+.app-card-icon {
+  display: block;
+}
+
+[data-theme="dark"] .app-card-icon {
+  filter: invert(1);
+}

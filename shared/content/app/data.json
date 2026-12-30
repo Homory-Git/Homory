@@ -1,0 +1,33 @@
+{
+  "application": [
+    {
+      "id": "root",
+      "url": "/app/root",
+      "icon": "icon/tabler/outline/database.svg",
+      "name": { "zh-Hans-CN": "数据中心", "en-US": "Data Center" },
+      "tags": [
+        { "zh-Hans-CN": "核心", "en-US": "Core" },
+        { "zh-Hans-CN": "数据", "en-US": "Data" }
+      ],
+      "subtitle": {
+        "zh-Hans-CN": "统一承载核心数据资产，以细粒度权限体系贯穿每一张数据表与每一条记录，让数据治理清晰可控、安全可信。",
+        "en-US": "Unify core data assets under fine-grained access control across every table and every record, making governance clear, controllable, and trustworthy."
+      }
+    },
+    {
+      "id": "education-evaluation-planet",
+      "url": "https://ultra.linglong.cloud/education/evaluation/planet",
+      "icon": "icon/tabler/outline/planet.svg",
+      "name": { "zh-Hans-CN": "品格能量星球", "en-US": "Planet of Character Energy" },
+      "tags": [
+        { "zh-Hans-CN": "学生", "en-US": "Student" },
+        { "zh-Hans-CN": "数字化成长", "en-US": "Digital Growth" },
+        { "zh-Hans-CN": "演示", "en-US": "Demo" }
+      ],
+      "subtitle": {
+        "zh-Hans-CN": "以品格为能量，让每个孩子的成长，都长成一颗可视、可成长的数字星球。",
+        "en-US": "Powered by character, every child's growth becomes a visible, ever-growing digital planet."
+      }
+    }
+  ]
+}

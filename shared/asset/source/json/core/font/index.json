@@ -1,0 +1,14 @@
+{
+  "inter": {
+    "family": "InterVariable",
+    "meta": "{{cdn:json/core/font/inter/inter.json}}"
+  },
+  "jetbrains-mono": {
+    "family": "JetBrainsMonoVariable",
+    "meta": "{{cdn:json/core/font/jetbrains-mono/jetbrains-mono.json}}"
+  },
+  "oppo-sans": {
+    "family": "OPPOSansVariable",
+    "meta": "{{cdn:json/core/font/oppo-sans/oppo-sans.json}}"
+  }
+}

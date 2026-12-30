@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-subtle: #fafafa;
+  --border: #eaeaea;
+  --text: #111111;
+  --text-secondary: #666666;
+  --text-tertiary: #737373;
+  --accent: #0070f3;
+  --accent-subtle: rgba(0, 112, 243, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --code-bg: #f3f3f3;
+  --font-sans: "InterVariable", "OPPOSansVariable", "OPPOSansAVariable", "OPPOSansBVariable", "OPPOSansCVariable", sans-serif;
+  --font-mono: "JetBrainsMonoVariable", "OPPOSansVariable", "OPPOSansAVariable", "OPPOSansBVariable", "OPPOSansCVariable", monospace;
+  --radius: 8px;
+  --content: 1080px;
+  --gutter: clamp(20px, 4vw, 32px);
+  --header-height: 64px;
+  font-optical-sizing: auto;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-subtle: #0a0a0a;
+  --border: #1e1e1e;
+  --text: #ededed;
+  --text-secondary: #888888;
+  --text-tertiary: #8f8f8f;
+  --accent: #3291ff;
+  --accent-subtle: rgba(50, 145, 255, 0.12);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --code-bg: #111111;
+}
+
+/* 图标预览色标（L1 唯一原始色值定义处） */
+:root {
+  --swatch-red: #e06c75;
+  --swatch-orange: #e08e5a;
+  --swatch-yellow: #cc9f3c;
+  --swatch-green: #62b07b;
+  --swatch-teal: #4fa8b8;
+  --swatch-blue: #6a94de;
+  --swatch-purple: #a589db;
+  --swatch-primary-red: #ff0000;
+  --swatch-primary-yellow: #ffff00;
+  --swatch-primary-lime: #00ff00;
+  --swatch-primary-cyan: #00ffff;
+  --swatch-primary-blue: #0000ff;
+  --swatch-primary-magenta: #ff00ff;
+  --color-white: #fff;
+  --color-overlay-strong: rgba(0, 0, 0, 0.45);
+  --color-overlay-soft: rgba(0, 0, 0, 0.35);
+}
+

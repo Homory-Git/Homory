@@ -1,0 +1,42 @@
+---
+import type { Locale } from '@locale';
+import BaseLayout from '@layout/base-layout.astro';
+import IconSprite from '@component/icon-sprite.astro';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  path: string;
+  hero: string;
+  heroDesc?: string;
+  alternates?: Locale[];
+  sectionId?: string;
+  sectionTitle?: string;
+  sectionDesc?: string;
+  sectionIcon?: string;
+}
+const {
+  locale, title, description, path, hero, heroDesc, alternates,
+  sectionId, sectionTitle, sectionDesc, sectionIcon = 'i-cards',
+} = Astro.props;
+---
+<BaseLayout locale={locale} title={title} description={description} path={path} alternates={alternates}>
+  <IconSprite />
+  <main class="container">
+    <section class="hero">
+      <h1>{hero}</h1>
+      {heroDesc && <p class="hero-desc">{heroDesc}</p>}
+    </section>
+    <section class="section" id={sectionId}>
+      {sectionTitle && (
+        <div class="section-head">
+          <h2><svg class="ui-icon" aria-hidden="true"><use href={`#${sectionIcon}`} /></svg><span>{sectionTitle}</span></h2>
+          {sectionDesc && <p>{sectionDesc}</p>}
+        </div>
+      )}
+      <slot />
+    </section>
+    <slot name="after" />
+  </main>
+</BaseLayout>

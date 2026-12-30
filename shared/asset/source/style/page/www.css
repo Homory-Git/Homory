@@ -1,0 +1,645 @@
+.hero h1 {
+            margin: 0;
+        }
+
+        .site-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .site-card {
+            display: flex;
+            flex-direction: column;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg);
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+
+        .site-card:hover {
+            border-color: var(--text-tertiary);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .site-card .site-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .site-card .site-title {
+            min-width: 0;
+        }
+
+        .site-card .site-icon {
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg-subtle);
+        }
+
+        .site-card .site-icon img {
+            display: block;
+            width: 20px;
+            height: 20px;
+        }
+
+        [data-theme="dark"] .site-card .site-icon img {
+            filter: invert(1);
+        }
+
+        .site-card h3 {
+            margin: 0 0 4px;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .site-card .site-host {
+            margin: 0;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        .site-card .site-desc {
+            margin: 0 0 24px;
+            font-size: 14px;
+            line-height: 1.65;
+            color: var(--text-secondary);
+        }
+
+        .site-card-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .site-card:hover .btn {
+            border-color: var(--text-tertiary);
+            background: var(--bg-subtle);
+        }
+
+        .footer-inner a,
+        .link-btn {
+            padding: 0;
+            border: 0;
+            background: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: inherit;
+            text-decoration: none;
+        }
+
+        .footer-records {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .link-btn:hover {
+            color: var(--text);
+            text-decoration: underline;
+        }
+
+        .security {
+            width: 0.82rem;
+            height: 0.86rem;
+            margin-bottom: -0.128rem;
+            border: none;
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .modal[hidden] {
+            display: none;
+        }
+
+        .modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width: min(760px, 100%);
+            max-height: min(84vh, 900px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--bg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-head h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .modal-close {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 18px;
+            line-height: 1;
+            transition: color 0.15s, background 0.15s, border-color 0.15s;
+        }
+
+        .modal-close:hover {
+            color: var(--text);
+            background: var(--bg-subtle);
+            border-color: var(--text-tertiary);
+        }
+
+        .modal-body {
+            padding: 24px;
+            overflow-y: auto;
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .modal-body h3 {
+            margin: 24px 0 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .modal-body h3:first-child {
+            margin-top: 0;
+        }
+
+        .modal-body p {
+            margin: 0 0 10px;
+        }
+
+        .modal-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        @media (max-width: 900px) {
+            .site-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .site-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .site-card:hover {
+                transform: none;
+            }
+        }
+
+.flow-section {
+    padding: clamp(56px, 7vw, 80px) 0;
+    border-top: 1px solid var(--border);
+}
+
+.flow-panel {
+    position: relative;
+    padding: 20px 26px 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    overflow: hidden;
+    font-family: var(--font-sans);
+}
+
+.flow-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.flow-kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+}
+
+.flow-canvas {
+    position: relative;
+    margin: 0 -26px;
+    padding: 40px 24px 46px;
+    background-image: radial-gradient(circle, var(--border) 1px, transparent 1.1px);
+    background-size: 24px 24px;
+    background-position: 12px 12px;
+}
+
+.flow-nodes {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(6, auto);
+    column-gap: 72px;
+    row-gap: 70px;
+    align-items: center;
+    justify-items: center;
+}
+
+.flow-node {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    padding: 5px;
+}
+
+.flow-node[data-node="API CODE"] {
+    grid-area: 1 / 2;
+}
+
+.flow-node[data-node="AI"] {
+    grid-area: 2 / 1;
+}
+
+.flow-node[data-node="APP CODE"] {
+    grid-area: 2 / 2;
+}
+
+.flow-node[data-node="GIT"] {
+    grid-area: 2 / 4;
+}
+
+.flow-node[data-node="GITHUB"] {
+    grid-area: 2 / 5;
+}
+
+.flow-node[data-node="CDN ASSETS"] {
+    grid-area: 3 / 2;
+}
+
+.flow-node[data-node="POSTGRESQL"] {
+    grid-area: 3 / 3;
+}
+
+.flow-node[data-node="ECS"] {
+    grid-area: 3 / 5;
+}
+
+.flow-node[data-node="REDIS"] {
+    grid-area: 4 / 1;
+}
+
+.flow-node[data-node="API"] {
+    grid-area: 4 / 3;
+}
+
+.flow-node[data-node="CDN"] {
+    grid-area: 4 / 5;
+}
+
+.flow-node[data-node="DOTNET"] {
+    grid-area: 5 / 2;
+}
+
+.flow-node[data-node="CLIENT"] {
+    grid-area: 6 / 1;
+}
+
+.flow-node[data-node="CADDY"] {
+    grid-area: 6 / 3;
+}
+
+.flow-node[data-node="APP"] {
+    grid-area: 6 / 4;
+}
+
+.flow-node[data-node="NODE.JS"] {
+    grid-area: 6 / 5;
+}
+
+.flow-node::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(90deg, var(--text-tertiary) 0 1.5px, transparent 1.5px 9px),
+        repeating-linear-gradient(90deg, var(--text-tertiary) 0 1.5px, transparent 1.5px 9px),
+        repeating-linear-gradient(0deg, var(--text-tertiary) 0 1.5px, transparent 1.5px 9px),
+        repeating-linear-gradient(0deg, var(--text-tertiary) 0 1.5px, transparent 1.5px 9px);
+    background-position: center top, center bottom, left center, right center;
+    background-size: calc(100% - 28px) 5px, calc(100% - 28px) 5px, 5px calc(100% - 28px), 5px calc(100% - 28px);
+    background-repeat: no-repeat;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+
+.flow-node:hover::before {
+    opacity: 0.9;
+}
+
+.flow-node-body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 11px 14px 12px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--bg-subtle);
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.flow-node:hover .flow-node-body {
+    border-color: var(--text-tertiary);
+    background: var(--bg);
+}
+
+.flow-node-name {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 17px;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.flow-node-note {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+
+.flow-node:hover .flow-node-note {
+    color: var(--text-secondary);
+}
+
+.flow-links {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.flow-link-base {
+    fill: none;
+    stroke: var(--text-tertiary);
+    stroke-width: 1.1;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    opacity: 0.8;
+}
+
+.flow-link-pulse {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 2;
+    stroke-linecap: butt;
+    stroke-linejoin: miter;
+    opacity: 0.9;
+    animation: flow-dash 3s linear infinite;
+}
+
+.flow-arrow {
+    fill: none;
+    stroke: var(--text-secondary);
+    stroke-width: 1.5;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+}
+
+.flow-label text {
+    fill: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.flow-label rect {
+    fill: var(--bg);
+    stroke: none;
+}
+
+@keyframes flow-dash {
+    from {
+        stroke-dashoffset: var(--flow-dash-from, 200);
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@media (max-width: 1119px) {
+    .flow-section {
+        padding: clamp(44px, 8vw, 64px) 0;
+    }
+
+    .flow-panel {
+        padding: 14px 12px 0;
+    }
+
+    .flow-head {
+        gap: 10px 12px;
+        padding-bottom: 12px;
+    }
+
+    .flow-kicker {
+        font-size: 11px;
+        letter-spacing: 0.12em;
+    }
+
+    .flow-canvas {
+        margin: 0 -12px;
+        padding: 28px 16px 34px;
+        background-size: 20px 20px;
+        background-position: 10px 10px;
+    }
+
+    .flow-nodes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(8, auto);
+        column-gap: clamp(44px, 14vw, 56px);
+        row-gap: 42px;
+        align-items: stretch;
+        justify-items: stretch;
+    }
+
+    .flow-node {
+        width: 100%;
+        padding: 4px;
+    }
+
+    .flow-node::before {
+        background-size: calc(100% - 18px) 4px, calc(100% - 18px) 4px, 4px calc(100% - 18px), 4px calc(100% - 18px);
+    }
+
+    .flow-node-body {
+        width: 100%;
+        gap: 2px;
+        padding: 9px 6px 10px;
+    }
+
+    .flow-node-name {
+        font-size: clamp(11.5px, 3.4vw, 13px);
+        letter-spacing: 0.03em;
+    }
+
+    .flow-node-note {
+        font-size: clamp(8.5px, 2.5vw, 10px);
+        letter-spacing: 0.01em;
+    }
+
+    .flow-label text {
+        font-size: 9px;
+    }
+
+    .flow-node[data-node="AI"] {
+        grid-area: 1 / 1;
+    }
+
+    .flow-node[data-node="API CODE"] {
+        grid-area: 1 / 2;
+    }
+
+    .flow-node[data-node="APP CODE"] {
+        grid-area: 2 / 1;
+    }
+
+    .flow-node[data-node="CDN ASSETS"] {
+        grid-area: 2 / 2;
+    }
+
+    .flow-node[data-node="GIT"] {
+        grid-area: 3 / 1;
+    }
+
+    .flow-node[data-node="GITHUB"] {
+        grid-area: 3 / 2;
+    }
+
+    .flow-node[data-node="ECS"] {
+        grid-area: 4 / 1;
+    }
+
+    .flow-node[data-node="CDN"] {
+        grid-area: 4 / 2;
+    }
+
+    .flow-node[data-node="API"] {
+        grid-area: 5 / 1;
+    }
+
+    .flow-node[data-node="POSTGRESQL"] {
+        grid-area: 5 / 2;
+    }
+
+    .flow-node[data-node="REDIS"] {
+        grid-area: 6 / 1;
+    }
+
+    .flow-node[data-node="DOTNET"] {
+        grid-area: 6 / 2;
+    }
+
+    .flow-node[data-node="CADDY"] {
+        grid-area: 7 / 1;
+    }
+
+    .flow-node[data-node="APP"] {
+        grid-area: 7 / 2;
+    }
+
+    .flow-node[data-node="CLIENT"] {
+        grid-area: 8 / 1;
+    }
+
+    .flow-node[data-node="NODE.JS"] {
+        grid-area: 8 / 2;
+    }
+}
+
+@media (max-width: 340px) {
+    .flow-label text {
+        font-size: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flow-link-pulse {
+        animation: none;
+        display: none;
+    }
+}
+
+.modal-body h3 > a.icon-link {
+    display: none;
+}

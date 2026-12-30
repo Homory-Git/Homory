@@ -1,0 +1,152 @@
+{
+  "font": "oppo-sans",
+  "type": "cjk",
+  "isVariable": true,
+  "variableWeightRange": {
+    "min": 300,
+    "max": 700
+  },
+  "staticWeights": [
+    300,
+    400,
+    500,
+    600,
+    700
+  ],
+  "supportsFontFeatures": false,
+  "fontFeatures": [],
+  "families": [
+    {
+      "name": "OPPOSans",
+      "isVariable": false,
+      "variableWeightRange": null,
+      "variableAxes": [],
+      "staticWeights": [
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "styles": [
+        "normal"
+      ],
+      "supportsFontFeatures": false,
+      "fontFeatureTags": []
+    },
+    {
+      "name": "OPPOSansA",
+      "isVariable": false,
+      "variableWeightRange": null,
+      "variableAxes": [],
+      "staticWeights": [
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "styles": [
+        "normal"
+      ],
+      "supportsFontFeatures": false,
+      "fontFeatureTags": []
+    },
+    {
+      "name": "OPPOSansB",
+      "isVariable": false,
+      "variableWeightRange": null,
+      "variableAxes": [],
+      "staticWeights": [
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "styles": [
+        "normal"
+      ],
+      "supportsFontFeatures": false,
+      "fontFeatureTags": []
+    },
+    {
+      "name": "OPPOSansC",
+      "isVariable": false,
+      "variableWeightRange": null,
+      "variableAxes": [],
+      "staticWeights": [
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "styles": [
+        "normal"
+      ],
+      "supportsFontFeatures": false,
+      "fontFeatureTags": []
+    },
+    {
+      "name": "OPPOSansVariable",
+      "isVariable": true,
+      "variableWeightRange": {
+        "min": 300,
+        "max": 700
+      },
+      "variableAxes": [],
+      "staticWeights": [],
+      "styles": [
+        "normal"
+      ],
+      "supportsFontFeatures": false,
+      "fontFeatureTags": []
+    },
+    {
+      "name": "OPPOSansAVariable",
+      "isVariable": true,
+      "variableWeightRange": {
+        "min": 300,
+        "max": 700
+      },
+      "variableAxes": [],
+      "staticWeights": [],
+      "styles": [
+        "normal"
+      ],
+      "supportsFontFeatures": false,
+      "fontFeatureTags": []
+    },
+    {
+      "name": "OPPOSansBVariable",
+      "isVariable": true,
+      "variableWeightRange": {
+        "min": 300,
+        "max": 700
+      },
+      "variableAxes": [],
+      "staticWeights": [],
+      "styles": [
+        "normal"
+      ],
+      "supportsFontFeatures": false,
+      "fontFeatureTags": []
+    },
+    {
+      "name": "OPPOSansCVariable",
+      "isVariable": true,
+      "variableWeightRange": {
+        "min": 300,
+        "max": 700
+      },
+      "variableAxes": [],
+      "staticWeights": [],
+      "styles": [
+        "normal"
+      ],
+      "supportsFontFeatures": false,
+      "fontFeatureTags": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@homory/asset",
+  "type": "module",
+  "scripts": {
+    "build": "node ../../script/build-legacy-script.mjs && node script/build-asset.mjs",
+    "check": "node script/check-manifest.mjs",
+    "prune": "node script/prune-asset.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2"
+  }
+}

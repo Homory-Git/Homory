@@ -1,0 +1,384 @@
+{
+  "font": "inter",
+  "type": "latin",
+  "isVariable": true,
+  "variableWeightRange": {
+    "min": 100,
+    "max": 900
+  },
+  "staticWeights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+  ],
+  "supportsFontFeatures": true,
+  "fontFeatures": [
+    {
+      "tag": "cv01",
+      "name": {
+        "zh": "Alternate one",
+        "en": "Alternate one"
+      },
+      "description": {
+        "zh": "数字 1 的替代字形。",
+        "en": "Alternate form of the digit one."
+      }
+    },
+    {
+      "tag": "cv02",
+      "name": {
+        "zh": "Open four",
+        "en": "Open four"
+      },
+      "description": {
+        "zh": "开口式数字 4 的替代字形。",
+        "en": "Open form of the digit four."
+      }
+    },
+    {
+      "tag": "cv03",
+      "name": {
+        "zh": "Open six",
+        "en": "Open six"
+      },
+      "description": {
+        "zh": "开口式数字 6 的替代字形。",
+        "en": "Open form of the digit six."
+      }
+    },
+    {
+      "tag": "cv04",
+      "name": {
+        "zh": "Open nine",
+        "en": "Open nine"
+      },
+      "description": {
+        "zh": "开口式数字 9 的替代字形。",
+        "en": "Open form of the digit nine."
+      }
+    },
+    {
+      "tag": "cv05",
+      "name": {
+        "zh": "Lower-case L with tail",
+        "en": "Lower-case L with tail"
+      },
+      "description": {
+        "zh": "带尾巴的小写字母 l。",
+        "en": "Lower-case l with a tail."
+      }
+    },
+    {
+      "tag": "cv06",
+      "name": {
+        "zh": "Simplified u",
+        "en": "Simplified u"
+      },
+      "description": {
+        "zh": "简化形式的字母 u。",
+        "en": "Simplified form of the letter u."
+      }
+    },
+    {
+      "tag": "cv07",
+      "name": {
+        "zh": "Alternate German double s",
+        "en": "Alternate German double s"
+      },
+      "description": {
+        "zh": "德语双 s（ß）的替代字形。",
+        "en": "Alternate German double s (eszett)."
+      }
+    },
+    {
+      "tag": "cv08",
+      "name": {
+        "zh": "Upper-case i with serif",
+        "en": "Upper-case i with serif"
+      },
+      "description": {
+        "zh": "带衬线的全大写字母 I。",
+        "en": "Upper-case I with serifs."
+      }
+    },
+    {
+      "tag": "cv09",
+      "name": {
+        "zh": "Flat-top three",
+        "en": "Flat-top three"
+      },
+      "description": {
+        "zh": "平顶式数字 3 的替代字形。",
+        "en": "Flat-topped form of the digit three."
+      }
+    },
+    {
+      "tag": "cv10",
+      "name": {
+        "zh": "Capital G with spur",
+        "en": "Capital G with spur"
+      },
+      "description": {
+        "zh": "带尖突的大写字母 G。",
+        "en": "Capital G with a spur."
+      }
+    },
+    {
+      "tag": "cv11",
+      "name": {
+        "zh": "Single-story a",
+        "en": "Single-story a"
+      },
+      "description": {
+        "zh": "单层结构的字母 a。",
+        "en": "Single-storey form of the letter a."
+      }
+    },
+    {
+      "tag": "cv12",
+      "name": {
+        "zh": "Compact f",
+        "en": "Compact f"
+      },
+      "description": {
+        "zh": "紧凑形式的字母 f。",
+        "en": "Compact form of the letter f."
+      }
+    },
+    {
+      "tag": "cv13",
+      "name": {
+        "zh": "Compact t",
+        "en": "Compact t"
+      },
+      "description": {
+        "zh": "紧凑形式的字母 t。",
+        "en": "Compact form of the letter t."
+      }
+    },
+    {
+      "tag": "ss01",
+      "name": {
+        "zh": "Open digits",
+        "en": "Open digits"
+      },
+      "description": {
+        "zh": "使用开口式数字字形。",
+        "en": "Uses open digit forms."
+      }
+    },
+    {
+      "tag": "ss02",
+      "name": {
+        "zh": "Disambiguation (with zero)",
+        "en": "Disambiguation (with zero)"
+      },
+      "description": {
+        "zh": "区分易混淆字符，包含对数字 0 的处理。",
+        "en": "Disambiguates similar characters, including the zero."
+      }
+    },
+    {
+      "tag": "ss03",
+      "name": {
+        "zh": "Round quotes & commas",
+        "en": "Round quotes & commas"
+      },
+      "description": {
+        "zh": "使用圆形引号与逗号。",
+        "en": "Uses round quotation marks and commas."
+      }
+    },
+    {
+      "tag": "ss04",
+      "name": {
+        "zh": "Disambiguation (no zero)",
+        "en": "Disambiguation (no zero)"
+      },
+      "description": {
+        "zh": "区分易混淆字符，但不改变数字 0。",
+        "en": "Disambiguates similar characters except the zero."
+      }
+    },
+    {
+      "tag": "ss05",
+      "name": {
+        "zh": "Circled characters",
+        "en": "Circled characters"
+      },
+      "description": {
+        "zh": "使用带圆圈的字形。",
+        "en": "Uses circled character forms."
+      }
+    },
+    {
+      "tag": "ss06",
+      "name": {
+        "zh": "Squared characters",
+        "en": "Squared characters"
+      },
+      "description": {
+        "zh": "使用带方框的字形。",
+        "en": "Uses squared character forms."
+      }
+    },
+    {
+      "tag": "ss07",
+      "name": {
+        "zh": "Square punctuation",
+        "en": "Square punctuation"
+      },
+      "description": {
+        "zh": "使用方形标点。",
+        "en": "Uses square punctuation forms."
+      }
+    },
+    {
+      "tag": "ss08",
+      "name": {
+        "zh": "Square quotes",
+        "en": "Square quotes"
+      },
+      "description": {
+        "zh": "使用方形引号。",
+        "en": "Uses square quotation marks."
+      }
+    }
+  ],
+  "families": [
+    {
+      "name": "Inter",
+      "isVariable": false,
+      "variableWeightRange": null,
+      "variableAxes": [],
+      "staticWeights": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900
+      ],
+      "styles": [
+        "normal",
+        "italic"
+      ],
+      "supportsFontFeatures": true,
+      "fontFeatureTags": [
+        "cv01",
+        "cv02",
+        "cv03",
+        "cv04",
+        "cv05",
+        "cv06",
+        "cv07",
+        "cv08",
+        "cv09",
+        "cv10",
+        "cv11",
+        "cv12",
+        "cv13",
+        "ss01",
+        "ss02",
+        "ss03",
+        "ss04",
+        "ss05",
+        "ss06",
+        "ss07",
+        "ss08"
+      ]
+    },
+    {
+      "name": "InterDisplay",
+      "isVariable": false,
+      "variableWeightRange": null,
+      "variableAxes": [],
+      "staticWeights": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900
+      ],
+      "styles": [
+        "normal",
+        "italic"
+      ],
+      "supportsFontFeatures": true,
+      "fontFeatureTags": [
+        "cv01",
+        "cv02",
+        "cv03",
+        "cv04",
+        "cv05",
+        "cv06",
+        "cv07",
+        "cv08",
+        "cv09",
+        "cv10",
+        "cv11",
+        "cv12",
+        "cv13",
+        "ss01",
+        "ss02",
+        "ss03",
+        "ss04",
+        "ss05",
+        "ss06",
+        "ss07",
+        "ss08"
+      ]
+    },
+    {
+      "name": "InterVariable",
+      "isVariable": true,
+      "variableWeightRange": {
+        "min": 100,
+        "max": 900
+      },
+      "variableAxes": [],
+      "staticWeights": [],
+      "styles": [
+        "normal",
+        "italic"
+      ],
+      "supportsFontFeatures": true,
+      "fontFeatureTags": [
+        "cv01",
+        "cv02",
+        "cv03",
+        "cv04",
+        "cv05",
+        "cv06",
+        "cv07",
+        "cv08",
+        "cv09",
+        "cv10",
+        "cv11",
+        "cv12",
+        "cv13",
+        "ss01",
+        "ss02",
+        "ss03",
+        "ss04",
+        "ss05",
+        "ss06",
+        "ss07",
+        "ss08"
+      ]
+    }
+  ]
+}

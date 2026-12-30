@@ -1,0 +1,37 @@
+---
+import type { Locale } from '@locale';
+import { LOCALES } from '@locale';
+import { loadCdnManifest } from '@data/loader';
+import { resolveAsset } from '@data/resolve';
+import { CDN_ORIGIN } from '@config/site';
+import BaseLayout from '@layout/base-layout.astro';
+import IconSprite from '@component/icon-sprite.astro';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  path: string;
+  scriptId?: string | undefined;
+  crumbs?: { label: string; href: string }[] | undefined;
+  bodyDataFont?: string | undefined;
+  componentStyles?: readonly string[] | undefined;
+}
+const { locale, title, description, path, scriptId, crumbs, bodyDataFont, componentStyles = [] } = Astro.props;
+const manifest = loadCdnManifest();
+const script = scriptId ? resolveAsset(manifest, scriptId, CDN_ORIGIN) : null;
+---
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={description}
+  path={path}
+  alternates={[...LOCALES]}
+  crumbs={crumbs}
+  bodyDataFont={bodyDataFont}
+  componentStyles={componentStyles}
+>
+  <IconSprite />
+  <slot />
+  {script && <script type="module" src={script.href} integrity={script.integrity} crossorigin="anonymous"></script>}
+</BaseLayout>

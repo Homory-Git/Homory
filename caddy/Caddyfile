@@ -1,0 +1,180 @@
+# caddy/Caddyfile — Homory 站点统一边缘层
+# 服务器已预装 Caddy（需含 github.com/caddy-dns/alidns 与 github.com/mholt/caddy-ratelimit 模块）；
+# 在服务器维护副本上执行：
+#   caddy fmt --overwrite /etc/caddy/Caddyfile
+#   caddy adapt --config /etc/caddy/Caddyfile
+#   caddy validate --config /etc/caddy/Caddyfile
+#   systemctl reload caddy
+# 泛域名证书由阿里云 DNS 自动申请与续期，同时覆盖 homory.com / *.homory.com 与 homory.cloud / *.homory.cloud
+{
+	email homory@homory.cloud
+	servers {
+		protocols h1 h2 h3
+	}
+	key_type p384
+	log {
+		format json
+	}
+}
+
+import snippet/certificate.caddy
+import snippet/locale.caddy
+import snippet/cache.caddy
+import snippet/security.caddy
+import snippet/csp-hash.caddy
+import snippet/error.caddy
+
+# ---------------- homory.com 与 *.homory.com 共用一张泛域名证书 ----------------
+homory.com, *.homory.com {
+	import homory-certificate
+
+	# 开发兜底页只允许通过根路径的 locale 协商访问
+	redir /index.html / 301
+
+	# 错误处理必须位于站点块顶层；按 host 选择各站点静态根目录
+	handle_errors {
+		map {host} {error_root} {
+			~^api\.homory\.com$ /homory/Application/Homory/api/current
+			~^app\.homory\.com$ /homory/Application/Homory/app/current
+			~^cdn\.homory\.com$ /homory/Application/Homory/cdn/current
+			default /homory/Application/Homory/www/current
+		}
+		root * {error_root}
+		import error-page-body
+	}
+
+	@www host www.homory.com
+	handle @www {
+		redir https://homory.com{uri} 301
+	}
+
+	@main host homory.com
+	handle @main {
+		import security-header
+		import locale-negotiation
+		import cache-policy
+		encode zstd gzip
+		rate_limit {
+			zone homory_www {
+				key {http.host}|{remote_host}
+				events 64
+				window 1s
+				window_burst 128
+			}
+		}
+		root * /homory/Application/Homory/www/current
+		file_server
+	}
+
+	@api host api.homory.com
+	handle @api {
+		import security-header
+		import locale-negotiation
+		import cache-policy
+		encode zstd gzip
+		rate_limit {
+			zone homory_api {
+				key {http.host}|{remote_host}
+				events 32
+				window 1s
+				window_burst 64
+			}
+		}
+		root * /homory/Application/Homory/api/current
+
+		# .NET WebAPI 只处理 /api 与 /api/*；文档、内页与 /data.json 静态直出
+		@business path_regexp ^/api(?:/|$)
+		handle @business {
+			reverse_proxy 127.0.0.1:12345 {
+				header_up X-Real-IP {remote_host}
+				health_uri /
+				health_interval 32s
+				health_timeout 8s
+				health_status 200
+				transport http {
+					dial_timeout 8s
+					response_header_timeout 64s
+				}
+			}
+		}
+		handle {
+			file_server
+		}
+	}
+
+	@app host app.homory.com
+	handle @app {
+		import security-header
+		import locale-negotiation
+		import cache-policy
+		encode zstd gzip
+		rate_limit {
+			zone homory_app {
+				key {http.host}|{remote_host}
+				events 64
+				window 1s
+				window_burst 128
+			}
+		}
+		root * /homory/Application/Homory/app/current
+
+		# 根域为静态首页；整个 Next.js 应用挂在 /app（basePath: /app，如 /app/root）
+		@business path_regexp ^/app(?:/|$)
+		handle @business {
+			reverse_proxy 127.0.0.1:6789 {
+				header_up X-Real-IP {remote_host}
+				health_uri /app/root/login
+				health_interval 32s
+				health_timeout 8s
+				health_status 200
+				transport http {
+					dial_timeout 8s
+					response_header_timeout 64s
+				}
+			}
+		}
+		handle {
+			file_server
+		}
+	}
+
+	@cdn host cdn.homory.com
+	handle @cdn {
+		import security-header
+		import locale-negotiation
+		import cache-policy
+		encode zstd gzip
+		rate_limit {
+			zone homory_cdn {
+				key {http.host}|{remote_host}
+				events 120
+				window 1s
+				window_burst 240
+			}
+		}
+
+		# 唯一物理资源目录。通配必须用 path_regexp：path 的 * 不跨目录层级，
+		@cdn_asset path_regexp ^/(?:font|icon|style|json)/|^/_astro/|^/favicon|^/og-image\.png$|^/filling\.png$|^/(?:manifest|asset)\.json$
+		handle @cdn_asset {
+			root * /homory/Application/Homory.Asset
+			# 跨域 SRI 与字体预加载需要 CORS 许可
+			header Access-Control-Allow-Origin "*"
+			file_server
+		}
+		# 内容页、/data.json、app.webmanifest、robots.txt、sitemap.xml 与 service-worker.js
+		handle {
+			root * /homory/Application/Homory/cdn/current
+			file_server
+		}
+	}
+
+	handle {
+		respond "Not Found" 404
+	}
+}
+
+# ---------------- homory.cloud 与 *.homory.cloud 永久重定向到 homory.com 首页 ----------------
+homory.cloud, *.homory.cloud {
+	import homory-certificate
+	redir https://homory.com 301
+}

@@ -1,0 +1,40 @@
+---
+import { LOCALES, getLocalizedPath, type Locale } from '@locale';
+import { t } from '@localization';
+import { loadAppCatalog, loadCdnManifest } from '@data/loader';
+import { resolveAsset } from '@data/resolve';
+import { CDN_ORIGIN } from '@config/site';
+import CatalogPageLayout from '@layout/catalog-page-layout.astro';
+import CatalogGrid from '@component/catalog-grid.astro';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+const catalog = loadAppCatalog();
+const manifest = loadCdnManifest();
+const items = catalog.application.map((item) => ({
+  id: item.id,
+  name: item.name[locale] ?? item.name['zh-Hans-CN'],
+  subtitle: item.subtitle[locale] ?? item.subtitle['zh-Hans-CN'],
+  tags: item.tags.map((tag) => tag[locale] ?? tag['zh-Hans-CN']),
+  href: item.url.startsWith('https://') ? item.url : getLocalizedPath(locale, item.url),
+  iconHref: resolveAsset(manifest, item.icon, CDN_ORIGIN).href,
+  external: item.url.startsWith('https://') || item.external === true,
+}));
+---
+<CatalogPageLayout
+  locale={locale}
+  title={t('title_app', locale)}
+  description={t('desc_app', locale)}
+  path="/"
+  hero={t('hero_app', locale)}
+  heroDesc={t('hero_app_desc', locale)}
+  alternates={[...LOCALES]}
+  sectionId="apps"
+  sectionTitle={t('app_title', locale)}
+  sectionDesc={t('app_desc', locale)}
+  sectionIcon="i-cards"
+>
+  <CatalogGrid items={items} variant="app" locale={locale} />
+</CatalogPageLayout>

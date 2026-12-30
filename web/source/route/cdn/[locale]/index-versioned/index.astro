@@ -1,0 +1,23 @@
+---
+import { LOCALES, type Locale } from '@locale';
+import { t } from '@localization';
+import AssetListPage from '@component/asset-list-page.astro';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+const title = `Homory · ${t('brand_cdn', locale)} · ${t('versioned_title', locale)}`;
+const description = locale === 'en-US'
+  ? 'Homory versioned asset list: referenceable manifest names by category, with search and load more.'
+  : 'Homory 动态版本资源清单：按资源分类列出 manifest 中的可引用名称，支持检索与加载更多。';
+---
+<AssetListPage
+  locale={locale}
+  kind="versioned"
+  title={title}
+  description={description}
+  path="/index-versioned/"
+  crumbLabel={t('brand_versioned', locale)}
+  scriptId="script/cdn/list-versioned.js"
+/>

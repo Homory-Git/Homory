@@ -1,0 +1,50 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "noEmit": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "jsx": "preserve",
+    "types": [
+      "node"
+    ],
+    "paths": {
+      "@config/*": [
+        "./config/*"
+      ],
+      "@data/*": [
+        "./shared/data/source/*"
+      ],
+      "@localization": [
+        "./shared/config/source/localization/index.ts"
+      ],
+      "@localization/*": [
+        "./shared/config/source/localization/*"
+      ],
+      "@locale": [
+        "./shared/config/source/locale.ts"
+      ],
+      "@brand": [
+        "./shared/config/source/brand.ts"
+      ],
+      "@asset/*": [
+        "./shared/asset/source/*"
+      ],
+      "@component/*": [
+        "./web/source/component/*"
+      ],
+      "@layout/*": [
+        "./web/source/layout/*"
+      ]
+    }
+  }
+}

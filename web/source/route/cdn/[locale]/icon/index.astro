@@ -1,0 +1,38 @@
+---
+import { LOCALES, getLocalizedPath, type Locale } from '@locale';
+import { t } from '@localization';
+import CdnPageLayout from '@layout/cdn-page-layout.astro';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+const title = `Homory · ${t('brand_cdn', locale)} · ${t('brand_icon', locale)}`;
+const description = locale === 'en-US'
+  ? 'In every line, a form. Icons are the bridge between interface & intuition. Each stroke, a rule. Each shape, a meaning.'
+  : '一点一线，皆成万象。 图标，是界面与直觉之桥。 每一笔，皆有章法；每一形，皆有所指。';
+---
+<CdnPageLayout
+  locale={locale}
+  title={title}
+  description={description}
+  path="/icon/"
+  scriptId="script/cdn/icon-index.js"
+  crumbs={[{ label: t('brand_icon', locale), href: getLocalizedPath(locale, '/icon/') }]}
+  componentStyles={['style/core/icon.css', 'style/core/list.css']}
+>
+  <main class="container">
+    <section class="hero">
+      <h1>{t('hero_icon_title', locale)}</h1>
+      <p>{t('hero_icon_desc', locale)}</p>
+    </section>
+
+    <section class="section" id="sets">
+      <div class="section-head">
+        <h2><svg class="ui-icon" aria-hidden="true"><use href="#i-cards" /></svg><span>{t('icon_sets_title', locale)}</span></h2>
+        <p>{t('icon_sets_desc', locale)}</p>
+      </div>
+      <div class="set-grid" id="set-grid"></div>
+    </section>
+  </main>
+</CdnPageLayout>

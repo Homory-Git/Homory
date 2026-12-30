@@ -1,0 +1,90 @@
+---
+import type { Locale } from '@locale';
+import { t } from '@localization';
+
+interface Props {
+  name: string;
+  subtitle: string;
+  tags?: string[];
+  path?: string;
+  href: string;
+  iconHref: string;
+  external?: boolean;
+  variant?: 'site' | 'app' | 'res';
+  locale: Locale;
+}
+const {
+  name, subtitle, tags = [], path, href, iconHref,
+  external = false, variant = 'res', locale,
+} = Astro.props;
+const target = external ? '_blank' : undefined;
+const rel = external ? 'noopener noreferrer' : undefined;
+---
+{variant === 'site' ? (
+  <article class="site-card" data-catalog-item data-name={name}>
+    <div class="site-head">
+      <span class="site-icon"><img src={iconHref} alt="" width="20" height="20" loading="lazy" /></span>
+      <div class="site-title">
+        <h3>{name}</h3>
+        {path && <p class="site-host">{path}</p>}
+      </div>
+    </div>
+    <p class="site-desc">{subtitle}</p>
+    <div class="site-card-footer">
+      <a class="btn btn-secondary btn-sm" href={href} target="_blank" rel="noopener noreferrer">
+        <span>{t('visit', locale)}</span>
+        <svg class="ui-icon ui-link" aria-hidden="true"><use href="#i-link" /></svg>
+        <span class="sr-only">{t('new_tab', locale)}</span>
+      </a>
+    </div>
+  </article>
+) : variant === 'app' ? (
+  <article class="res-card" data-catalog-item data-name={name}>
+    <div class="res-card-header">
+      <span class="res-card-icon" aria-hidden="true">
+        <img class="ui-icon app-card-icon" src={iconHref} alt="" width="20" height="20" loading="lazy" />
+      </span>
+      <div class="res-card-title">
+        <h3 class="res-card-name">{name}</h3>
+        {path && <p class="res-card-path">{path}</p>}
+      </div>
+    </div>
+    {tags.length > 0 && (
+      <div class="res-tags">
+        {tags.map((tag) => <span class="tag">{tag}</span>)}
+      </div>
+    )}
+    <p class="res-card-desc">{subtitle}</p>
+    <div class="res-card-footer">
+      <a class="btn btn-secondary btn-sm" href={href} target={target} rel={rel}>
+        <span>{t('visit', locale)}</span>
+        <svg class="ui-icon ui-link" aria-hidden="true"><use href="#i-link" /></svg>
+        {external && <span class="sr-only">{t('new_tab', locale)}</span>}
+      </a>
+    </div>
+  </article>
+) : (
+  <a class="res-card" href={href} target={target} rel={rel} data-catalog-item data-name={name}>
+    <div class="res-card-header">
+      <span class="res-card-icon" aria-hidden="true">
+        <img class="ui-icon" src={iconHref} alt="" width="20" height="20" loading="lazy" />
+      </span>
+      <div class="res-card-title">
+        <h3 class="res-card-name">{name}</h3>
+        {path && <p class="res-card-path">{path}</p>}
+      </div>
+    </div>
+    {tags.length > 0 && (
+      <div class="res-tags">
+        {tags.map((tag) => <span class="tag">{tag}</span>)}
+      </div>
+    )}
+    <p class="res-card-desc">{subtitle}</p>
+    <div class="res-card-footer">
+      <span class="btn btn-secondary btn-sm">
+        <span>{t('visit', locale)}</span>
+        <svg class="ui-icon ui-link" aria-hidden="true"><use href="#i-link" /></svg>
+      </span>
+    </div>
+  </a>
+)}
