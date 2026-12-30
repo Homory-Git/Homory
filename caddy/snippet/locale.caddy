@@ -11,11 +11,12 @@
 	vars @cookie_zh negotiated_locale "zh-Hans-CN"
 	vars @cookie_en negotiated_locale "en-US"
 
-	handle / {
-		header Vary "Accept-Language, Cookie"
-		header Cache-Control "private, no-store"
-		rewrite * /{vars.negotiated_locale}/
+	@locale_root path /
+	header @locale_root {
+		Vary "Accept-Language, Cookie"
+		Cache-Control "private, no-store"
 	}
+	rewrite @locale_root /{vars.negotiated_locale}/
 
 	# 语言切换：白名单校验后写 .homory.com 根域 Cookie 再 302，杜绝开放重定向；
 	# 含 .. 的 to 直接失败关闭回默认语言，不写 Cookie
