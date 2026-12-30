@@ -59,7 +59,8 @@ for (const site of sites) {
   const srcAstro = join(SITE_BUILD, site, '_astro');
   const files = listFiles(srcAstro);
   for (const rel of files) {
-    const destRel = `_astro/${site}/${rel}`;
+    // Astro 已按 build.assets=_astro/<site> 输出，build/<site>/_astro 下自带站点前缀
+    const destRel = `_astro/${rel}`;
     if (Object.values(manifest.entries).some((entry) => entry.path === '/' + destRel)) {
       throw new Error(`_astro conflicts with manifest path: /${destRel}`);
     }
