@@ -47,8 +47,10 @@ function inlineScriptHashes(html) {
   const hashes = [];
   for (const match of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
     if (/type\s*=\s*["']application\/json["']/i.test(match[1])) continue;
-    const code = match[2].trim();
-    if (code) hashes.push(createHash('sha256').update(code).digest('base64'));
+    if (/\bsrc\s*=/i.test(match[1])) continue;
+    // CSP 对脚本正文做原始字节哈希，不能 trim 首尾空白；保留原始内容才能与浏览器一致
+    const code = match[2];
+    if (code.trim()) hashes.push(createHash('sha256').update(code).digest('base64'));
   }
   return hashes;
 }
