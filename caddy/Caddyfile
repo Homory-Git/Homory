@@ -40,6 +40,7 @@ homory.com, *.homory.com {
 			default /homory/Application/Homory/www/current
 		}
 		root * {error_root}
+		import security-header
 		import error-page-body
 	}
 
