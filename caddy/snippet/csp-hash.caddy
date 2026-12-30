@@ -1,4 +1,4 @@
 (csp-hash) {
 	# 主题初始化等内联脚本以 is:inline 注入，必须用哈希放行，禁止退化为 'unsafe-inline'
-	vars csp_hash "'sha256-QaGssASn0hScN7tA543q241WG4QOm/Qhc6ni8XxWvbM=' 'sha256-gWFawkYBPoZts7i2ceeaA/TtkKFh1OQEOxaDHzj3FTg=' 'sha256-kYIXO0RnMbJh/OBRQ0KLcucaCT5zX8ytClHZGebA78U=' 'sha256-pKgvHrXlin1kL7J5+rvQiLsSIqgaGrlgzaRHKGOgDx8=' 'sha256-txBn8BsFafLRtE233F5fcaQxGHsHiA6MA5fPVD0NIT8='"
+	vars csp_hash "'sha256-QaGssASn0hScN7tA543q241WG4QOm/Qhc6ni8XxWvbM=' 'sha256-bSJH9HH/lCtdGCINoeS9vIqiH+wEnMmydFe3vEzWPpQ=' 'sha256-kYIXO0RnMbJh/OBRQ0KLcucaCT5zX8ytClHZGebA78U=' 'sha256-pKgvHrXlin1kL7J5+rvQiLsSIqgaGrlgzaRHKGOgDx8=' 'sha256-txBn8BsFafLRtE233F5fcaQxGHsHiA6MA5fPVD0NIT8='"
 }
