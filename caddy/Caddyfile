@@ -17,12 +17,7 @@
 	}
 }
 
-import snippet/certificate.caddy
-import snippet/locale.caddy
-import snippet/cache.caddy
-import snippet/security.caddy
-import snippet/csp-hash.caddy
-import snippet/error.caddy
+import snippet/*.caddy
 
 # ---------------- homory.com 与 *.homory.com 共用一张泛域名证书 ----------------
 homory.com, *.homory.com {
@@ -169,6 +164,12 @@ homory.com, *.homory.com {
 			file_server
 		}
 	}
+
+	@token host token.homory.com
+	handle @token { import homory-token }
+
+	@vault host vault.homory.com
+	handle @vault { import homory-vault }
 
 	handle {
 		respond "Not Found" 404
