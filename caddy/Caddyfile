@@ -41,6 +41,7 @@ homory.com, *.homory.com {
 		}
 		root * {error_root}
 		import security-header
+		header Cache-Control "no-cache"
 		import error-page-body
 	}
 

@@ -6,7 +6,11 @@
 	@data path /data.json /manifest.json /asset.json /sitemap.xml
 	@manifest path /app.webmanifest
 	@stable path /favicon.ico /favicon.svg /favicon-16.png /favicon-32.png /favicon-48.png /favicon-96.png /favicon-180.png /favicon-192.png /favicon-512.png /favicon-192-maskable.png /favicon-512-maskable.png /og-image.png /filling.png /app.webmanifest /robots.txt
-	@html path_regexp html ^/(?:zh-Hans-CN|en-US)(?:/|$)
+	@html {
+		path_regexp html ^/(?:zh-Hans-CN|en-US)(?:/|$)
+		not path_regexp html_error ^/(?:zh-Hans-CN|en-US)/(?:404|500)(?:/|$)
+	}
+	@error path_regexp error ^/(?:zh-Hans-CN|en-US)/(?:404|500)(?:/|$)
 	@fallback {
 		not path / /set-locale /service-worker.js /data.json /manifest.json /asset.json /sitemap.xml /app.webmanifest /robots.txt /favicon.ico /favicon.svg /favicon-16.png /favicon-32.png /favicon-48.png /favicon-96.png /favicon-180.png /favicon-192.png /favicon-512.png /favicon-192-maskable.png /favicon-512-maskable.png /og-image.png /filling.png
 		not path_regexp f_immutable (?:\.[0-9a-f]{10}\.(?:css|js|woff2|png|svg|webp|json|ico)$|^/_astro/|^/json/)
@@ -44,6 +48,10 @@
 	}
 	header @html {
 		Cache-Control "public, max-age=300, must-revalidate"
+		defer
+	}
+	header @error {
+		Cache-Control "no-cache"
 		defer
 	}
 	header @fallback {
