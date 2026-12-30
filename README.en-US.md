@@ -36,7 +36,8 @@ pnpm build:site
 | `pnpm run ci` | Full gate: naming, style, content pairing, asset build and check, typecheck/tests, site build, page verification and Caddy validation |
 | `pnpm asset:build` | Bundles legacy CDN interactive scripts, then generates the asset manifest and stable files |
 | `pnpm build:site` | Builds all four Astro sites into `build/<site>/` |
-| `pnpm verify:all` | Verifies build output, asset references, PWA/Service Worker, sitemap and CSP hashes; `-- --write-csp` refreshes inline script hashes |
+| `pnpm csp:sync` | Recomputes and writes inline-script CSP hashes before verifying; `pnpm ci` and deploy run it automatically |
+| `pnpm verify:all` | Verifies build output, asset references, PWA/Service Worker, sitemap and CSP hashes |
 | `pnpm caddy:format` | Formats `caddy/` and checks for differences |
 | `pnpm dev` | Local static preview and business proxies |
 

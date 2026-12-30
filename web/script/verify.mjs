@@ -275,10 +275,10 @@ if (WRITE_CSP) {
   const current = readFileSync(CSP_FILE, 'utf8');
   const currentHashes = new Set([...current.matchAll(/sha256-([A-Za-z0-9+/=]+)/g)].map((m) => m[1]));
   for (const h of allInlineHashes) {
-    if (!currentHashes.has(h)) report('caddy', 'csp-hash.caddy', `sha256-${h}`, 'missing (run pnpm verify -- --write-csp)');
+    if (!currentHashes.has(h)) report('caddy', 'csp-hash.caddy', `sha256-${h}`, 'missing (run pnpm csp:sync)');
   }
   for (const h of currentHashes) {
-    if (!allInlineHashes.has(h)) report('caddy', 'csp-hash.caddy', `remove stale sha256-${h}`, 'stale (run pnpm verify -- --write-csp)');
+    if (!allInlineHashes.has(h)) report('caddy', 'csp-hash.caddy', `remove stale sha256-${h}`, 'stale (run pnpm csp:sync)');
   }
 }
 

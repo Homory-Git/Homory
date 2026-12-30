@@ -27,10 +27,11 @@
     "lint:style": "stylelint \"shared/asset/source/**/*.css\" \"web/source/**/*.{astro,css}\"",
     "verify": "node web/script/verify.mjs",
     "verify:all": "node web/script/verify.mjs --all",
+    "csp:sync": "node web/script/verify.mjs --all --write-csp",
     "caddy:fmt": "node script/caddy.mjs fmt",
     "caddy:adapt": "node script/caddy.mjs adapt",
     "caddy:validate": "node script/caddy.mjs validate",
-    "ci": "pnpm check:naming && pnpm lint:style && pnpm content:check && pnpm asset:build && pnpm asset:check && pnpm check && pnpm build:site && pnpm verify:all && pnpm caddy:validate"
+    "ci": "pnpm check:naming && pnpm lint:style && pnpm content:check && pnpm asset:build && pnpm asset:check && pnpm check && pnpm build:site && pnpm csp:sync && pnpm verify:all && pnpm caddy:validate"
   },
   "devDependencies": {
     "@types/node": "26.6.12",

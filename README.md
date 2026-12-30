@@ -36,7 +36,8 @@ pnpm build:site
 | `pnpm run ci` | 全量门禁：命名、样式、内容配对、资源构建与校验、类型检查/测试、站点构建、页面验证、Caddy 校验 |
 | `pnpm asset:build` | 先打包旧站 CDN 交互脚本，再生成资源 manifest 与稳态文件 |
 | `pnpm build:site` | 四站 Astro 构建到 `build/<site>/` |
-| `pnpm verify:all` | 校验构建产物、资源引用、PWA/Service Worker、sitemap 与 CSP 哈希；`-- --write-csp` 同步内联脚本哈希 |
+| `pnpm csp:sync` | 重新计算并写入内联脚本 CSP 哈希后再校验；`pnpm ci` 与部署流程会自动执行 |
+| `pnpm verify:all` | 校验构建产物、资源引用、PWA/Service Worker、sitemap 与 CSP 哈希 |
 | `pnpm caddy:format` | 格式化 `caddy/` 并检查差异 |
 | `pnpm dev` | 本地静态预览与业务代理 |
 
