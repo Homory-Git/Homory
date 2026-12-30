@@ -23,7 +23,7 @@ const rel = external ? 'noopener noreferrer' : undefined;
 {variant === 'site' ? (
   <article class="site-card" data-catalog-item data-name={name}>
     <div class="site-head">
-      <span class="site-icon"><img src={iconHref} alt="" width="20" height="20" loading="lazy" /></span>
+      <span class="site-icon"><img src={iconHref} alt="" width="20" height="20" /></span>
       <div class="site-title">
         <h3>{name}</h3>
         {path && <p class="site-host">{path}</p>}
@@ -42,7 +42,7 @@ const rel = external ? 'noopener noreferrer' : undefined;
   <article class="res-card" data-catalog-item data-name={name}>
     <div class="res-card-header">
       <span class="res-card-icon" aria-hidden="true">
-        <img class="ui-icon app-card-icon" src={iconHref} alt="" width="20" height="20" loading="lazy" />
+        <img class="ui-icon app-card-icon" src={iconHref} alt="" width="20" height="20" />
       </span>
       <div class="res-card-title">
         <h3 class="res-card-name">{name}</h3>
@@ -67,7 +67,7 @@ const rel = external ? 'noopener noreferrer' : undefined;
   <a class="res-card" href={href} target={target} rel={rel} data-catalog-item data-name={name}>
     <div class="res-card-header">
       <span class="res-card-icon" aria-hidden="true">
-        <img class="ui-icon" src={iconHref} alt="" width="20" height="20" loading="lazy" />
+        <img class="ui-icon" src={iconHref} alt="" width="20" height="20" />
       </span>
       <div class="res-card-title">
         <h3 class="res-card-name">{name}</h3>
