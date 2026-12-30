@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { CDN_ORIGIN } from '@config/site';
 // @ts-expect-error 共享构建脚本为纯 ESM，不单独生成类型声明
 import { buildSitemap } from '../../../../web/script/sitemap.mjs';
 // @ts-expect-error 共享构建脚本为纯 ESM，不单独生成类型声明
@@ -17,7 +18,7 @@ describe('构建产物回归', () => {
 
   it('Service Worker 使用统一 CDN origin 与语言首页离线回退', () => {
     const sw = buildServiceWorker('www', 'test');
-    expect(sw).toContain('https://cdn.homory.com/favicon.svg');
+    expect(sw).toContain(`${CDN_ORIGIN}/favicon.svg`);
     expect(sw).toContain('localeShell');
     expect(sw).toContain('offlineNavigation');
     expect(sw).not.toContain("store.match(url.origin + '/')");

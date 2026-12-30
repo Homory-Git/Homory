@@ -7,7 +7,7 @@ if (toc && tocPanel && toggle) {
     tocPanel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
   };
-  toggle.addEventListener('click', () => setOpen(tocPanel.hidden));
+  toggle.addEventListener('click', () => setOpen(Boolean(tocPanel.hidden)));
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') setOpen(false);
   });
