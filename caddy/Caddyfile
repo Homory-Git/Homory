@@ -166,10 +166,14 @@ homory.com, *.homory.com {
 	}
 
 	@token host token.homory.com
-	handle @token { import homory-token }
+	handle @token {
+		import homory-token
+	}
 
 	@vault host vault.homory.com
-	handle @vault { import homory-vault }
+	handle @vault {
+		import homory-vault
+	}
 
 	handle {
 		respond "Not Found" 404

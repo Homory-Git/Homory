@@ -1,0 +1,25 @@
+(homory-token) {
+	rate_limit {
+		zone homory_token {
+			key {http.host}|{remote_host}
+			events 32
+			window 1s
+			window_burst 64
+		}
+	}
+
+	reverse_proxy 127.0.0.1:13000 {
+		header_up X-Real-IP {remote_host}
+
+		health_uri /
+		health_interval 32s
+		health_timeout 8s
+		health_status 200
+		health_follow_redirects
+
+		transport http {
+			dial_timeout 8s
+			response_header_timeout 64s
+		}
+	}
+}
