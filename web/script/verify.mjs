@@ -187,7 +187,7 @@ for (const siteId of sites) {
       else if (integrity !== entry.integrity) report(siteId, rel, `integrity ${entry.integrity}`, String(integrity));
       if (!tag.includes('crossorigin="anonymous"')) report(siteId, rel, 'crossorigin="anonymous"', 'missing');
     }
-    for (const match of html.matchAll(new RegExp(`${cdnPattern}/(style|font|icon|json|_astro)/[^"\\s<>]+`, 'g'))) {
+    for (const match of html.matchAll(new RegExp(`${cdnPattern}/(style|font|icon|json|script|_astro)/[^"\\s<>]+`, 'g'))) {
       const url = match[0];
       const path = url.slice(cdnOrigin.length);
       if (path.startsWith(`/_astro/${siteId}/`)) {

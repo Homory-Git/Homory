@@ -3,7 +3,7 @@
     {
       "id": "font",
       "url": "/font/",
-      "icon": "icon/tabler/outline/letter-a.svg",
+      "icon": "icon/tabler/outline/typography.svg",
       "name": { "zh-Hans-CN": "字体", "en-US": "Fonts" },
       "summary": {
         "zh-Hans-CN": "跨站点共享的字体样式与字重文件。",

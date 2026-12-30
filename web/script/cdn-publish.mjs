@@ -58,15 +58,19 @@ const astroSnapshot = {};
 for (const site of sites) {
   const srcAstro = join(SITE_BUILD, site, '_astro');
   const files = listFiles(srcAstro);
+  const siteFiles = [];
   for (const rel of files) {
-    // Astro 已按 build.assets=_astro/<site> 输出，build/<site>/_astro 下自带站点前缀
-    const destRel = `_astro/${rel}`;
+    // Astro 已按 build.assets=_astro/<site> 输出，build/<site>/_astro 下自带站点前缀；
+    // 发布路径与 HTML 中的 /_astro/<site>/... 保持一致，快照保存相对站点目录的路径供 prune 保护
+    const assetRel = rel.startsWith(`${site}/`) ? rel.slice(site.length + 1) : rel;
+    const destRel = `_astro/${site}/${assetRel}`;
     if (Object.values(manifest.entries).some((entry) => entry.path === '/' + destRel)) {
       throw new Error(`_astro conflicts with manifest path: /${destRel}`);
     }
     copyFile(join(srcAstro, rel), join(ASSET_ROOT, destRel));
+    siteFiles.push(assetRel);
   }
-  astroSnapshot[site] = files;
+  astroSnapshot[site] = siteFiles;
 }
 
 // 发布后回读校验 size / integrity

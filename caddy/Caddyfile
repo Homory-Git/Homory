@@ -154,7 +154,7 @@ homory.com, *.homory.com {
 		}
 
 		# 唯一物理资源目录。通配必须用 path_regexp：path 的 * 不跨目录层级，
-		@cdn_asset path_regexp ^/(?:font|icon|style|json)/|^/_astro/|^/favicon|^/og-image\.png$|^/filling\.png$|^/(?:manifest|asset)\.json$
+		@cdn_asset path_regexp ^/(?:font|icon|style|json|script|stable)/|^/_astro/|^/favicon|^/og-image\.png$|^/filling\.png$|^/(?:manifest|asset)\.json$
 		handle @cdn_asset {
 			root * /homory/Application/Homory.Asset
 			# 跨域 SRI 与字体预加载需要 CORS 许可

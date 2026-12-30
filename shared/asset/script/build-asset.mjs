@@ -54,17 +54,17 @@ for (const key of ['icon', 'font', 'style', 'json']) {
   if (!Array.isArray(catalog[key])) throw new Error(`asset.json is missing category: ${key}`);
 }
 
-// 先哈希非 CSS、非 JSON 资源（woff2 / svg / 基础 js）
+// 先哈希非 CSS、非 JSON 资源（woff2 / svg / 基础 js）；stable 目录是稳态固定文件，不进入版本化 manifest
 for (const full of walk(SOURCE)) {
   const logicalId = relative(SOURCE, full).split(sep).join('/');
-  if (logicalId.startsWith('script/cdn/')) continue;
+  if (logicalId.startsWith('script/cdn/') || logicalId.startsWith('stable/')) continue;
   if (!/\.(woff2|svg|js)$/.test(logicalId)) continue;
   publish(logicalId, readFileSync(full));
 }
 
 // 再哈希 JSON，并把旧站 {{cdn:<logicalId>}} 占位符解析为已发布的哈希路径
 const pendingJson = walk(SOURCE)
-  .filter((full) => full.endsWith('.json'))
+  .filter((full) => full.endsWith('.json') && !relative(SOURCE, full).split(sep).join('/').startsWith('stable/'))
   .map((full) => ({ full, logicalId: relative(SOURCE, full).split(sep).join('/') }));
 while (pendingJson.length > 0) {
   let progressed = false;
