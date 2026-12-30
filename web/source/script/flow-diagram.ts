@@ -45,8 +45,12 @@ const FLOW_ARROW = { d: 'M1.4 1.8 L8.6 5 L1.4 8.2', size: '6.5', refX: '8.5' };
 const FLOW_LABEL_BOX = { px: 5, py: 2.6, rx: 3.5 };
 const FLOW_LABEL_BOX_MOBILE = { px: 4, py: 2, rx: 3 };
 const FLOW_LABEL_GAP = { node: 5, label: 4, edge: 3 };
-const FLOW_PULSE_DASH = 18;
-const FLOW_PULSE_SPEED = 150;
+const FLOW_PULSE_DASH_RATIO = 0.08;
+const FLOW_PULSE_DASH_MIN = 4;
+const FLOW_PULSE_DASH_MAX = 24;
+const FLOW_PULSE_BASE_SPEED = 20;
+const FLOW_PULSE_LENGTH_GAIN = 0.16;
+const FLOW_PULSE_MAX_SPEED = 150;
 const MOBILE_QUERY = window.matchMedia ? window.matchMedia('(max-width: 1119px)') : null;
 
 let flowLabelOffsets: Array<{ dx: number; dy: number; dist: number; diagonal: number }> | null = null;
@@ -284,10 +288,13 @@ function findLabelPosition(
 
 function appendPulse(svg: SVGSVGElement, points: Point[], delay: number): void {
   const total = pathLength(points);
+  const dash = Math.min(FLOW_PULSE_DASH_MAX, Math.max(FLOW_PULSE_DASH_MIN, total * FLOW_PULSE_DASH_RATIO));
+  const travel = total + dash;
+  const speed = Math.min(FLOW_PULSE_MAX_SPEED, FLOW_PULSE_BASE_SPEED + total * FLOW_PULSE_LENGTH_GAIN);
   const pulse = svgEl('path', { d: pathD(points), class: 'flow-link-pulse' });
-  pulse.style.strokeDasharray = `${FLOW_PULSE_DASH} ${Math.max(1, round(total))}`;
-  pulse.style.setProperty('--flow-dash-from', String(round(total + FLOW_PULSE_DASH)));
-  pulse.style.animationDuration = `${Math.max(2.4, (total + FLOW_PULSE_DASH) / FLOW_PULSE_SPEED).toFixed(2)}s`;
+  pulse.style.strokeDasharray = `${round(dash)} ${Math.max(1, round(total))}`;
+  pulse.style.setProperty('--flow-dash-from', String(round(travel)));
+  pulse.style.animationDuration = `${(travel / speed).toFixed(2)}s`;
   pulse.style.animationDelay = `-${delay.toFixed(2)}s`;
   svg.appendChild(pulse);
 }
