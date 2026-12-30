@@ -3,6 +3,7 @@
   --bg: #ffffff;
   --bg-subtle: #fafafa;
   --border: #eaeaea;
+  --flow-node-border: #d4d4d4;
   --text: #111111;
   --text-secondary: #666666;
   --text-tertiary: #737373;
@@ -24,6 +25,7 @@
   --bg: #000000;
   --bg-subtle: #0a0a0a;
   --border: #1e1e1e;
+  --flow-node-border: #3a3a3a;
   --text: #ededed;
   --text-secondary: #888888;
   --text-tertiary: #8f8f8f;
