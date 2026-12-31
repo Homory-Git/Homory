@@ -41,4 +41,4 @@ pnpm build:site
 | `pnpm caddy:format` | Formats `caddy/` and checks for differences |
 | `pnpm dev` | Local static preview and business proxies |
 
-Server deployment also requires installing `deploy/logrotate/homory-deploy` to `/etc/logrotate.d/homory-deploy` to rotate deployment logs.
+Server deployment also requires installing `deploy/logrotate/homory` to `/etc/logrotate.d/homory` to rotate deployment logs.

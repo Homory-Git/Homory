@@ -41,4 +41,4 @@ pnpm build:site
 | `pnpm caddy:format` | 格式化 `caddy/` 并检查差异 |
 | `pnpm dev` | 本地静态预览与业务代理 |
 
-服务器部署时还需将 `deploy/logrotate/homory-deploy` 安装到 `/etc/logrotate.d/homory-deploy` 以轮转部署日志。
+服务器部署时还需将 `deploy/logrotate/homory` 安装到 `/etc/logrotate.d/homory` 以轮转部署日志。
