@@ -188,7 +188,6 @@ Seeds shorter than 16 bytes or longer than 128 bytes are rejected; negative coun
 ### 4.1 OtpSecret
 
 - **`MinLength` = 16, `MaxLength` = 128, `RecommendedLength` = 20, `ThumbprintLength` = 16**: Constants
-- **`MaxCharacters` = 212**: Base32 text length limit
 - **`Create(byte[] secret)`**: Takes ownership of the array and clears it on dispose; out-of-range length throws `ArgumentException`
 - **`Create(ReadOnlySpan<byte> secret)`**: Copies supplied bytes; out-of-range length throws `ArgumentException`
 - **`New(int length = RecommendedLength)`**: Generates a seed of the given length from the system secure random source; a length outside 16 – 128 bytes throws `ArgumentException`
@@ -212,7 +211,7 @@ Seeds shorter than 16 bytes or longer than 128 bytes are rejected; negative coun
 - **`Decode(string text)`**: Decodes; invalid text throws `FormatException`
 - **`TryDecode(string? text, out byte[] bytes)`**: Accepts upper/lower case, spaces, hyphens, tabs and newlines; allows trailing `=` padding; rejects content after padding, empty input and invalid characters
 
-Decoding returns an independent byte array; input longer than `OtpSecret.MaxCharacters` (212 characters) fails immediately.
+Decoding returns an independent byte array; input longer than 212 characters fails immediately.
 
 ### 4.3 OtpCode
 
