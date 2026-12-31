@@ -51,7 +51,11 @@ const FLOW_PULSE_DASH_MAX = 24;
 const FLOW_PULSE_BASE_SPEED = 20;
 const FLOW_PULSE_LENGTH_GAIN = 0.16;
 const FLOW_PULSE_MAX_SPEED = 150;
+const FLOW_EMIT_ANIM_MS = 600;
 const MOBILE_QUERY = window.matchMedia ? window.matchMedia('(max-width: 1119px)') : null;
+const REDUCED_MOTION_QUERY = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+const emitTimers: number[] = [];
+const emitCleanupTimers = new WeakMap<HTMLElement, number>();
 
 let flowLabelOffsets: Array<{ dx: number; dy: number; dist: number; diagonal: number }> | null = null;
 let flowLabelOffsetsMobile: Array<{ dx: number; dy: number; dist: number; diagonal: number }> | null = null;
@@ -286,17 +290,56 @@ function findLabelPosition(
   return best;
 }
 
-function appendPulse(svg: SVGSVGElement, points: Point[], delay: number): void {
+function clearEmitTimers(): void {
+  for (const timer of emitTimers) {
+    window.clearTimeout(timer);
+    window.clearInterval(timer);
+  }
+  emitTimers.length = 0;
+}
+
+function triggerNodeEmit(nodeEl: HTMLElement): void {
+  nodeEl.classList.remove('is-emitting');
+  void nodeEl.offsetWidth;
+  nodeEl.classList.add('is-emitting');
+  const previous = emitCleanupTimers.get(nodeEl);
+  if (previous) window.clearTimeout(previous);
+  const cleanup = window.setTimeout(() => {
+    nodeEl.classList.remove('is-emitting');
+    emitCleanupTimers.delete(nodeEl);
+  }, FLOW_EMIT_ANIM_MS);
+  emitCleanupTimers.set(nodeEl, cleanup);
+}
+
+function scheduleNodeEmit(nodeEl: HTMLElement, durationSeconds: number, delaySeconds: number): void {
+  if (REDUCED_MOTION_QUERY?.matches) return;
+  const period = durationSeconds * 1000;
+  if (!period || period <= 0) return;
+  const phase = ((delaySeconds * 1000 % period) + period) % period;
+  const wait = phase === 0 ? 0 : period - phase;
+  const fire = () => triggerNodeEmit(nodeEl);
+  const first = window.setTimeout(() => {
+    fire();
+    const interval = window.setInterval(fire, period);
+    emitTimers.push(interval);
+  }, wait);
+  emitTimers.push(first);
+}
+
+function appendPulse(svg: SVGSVGElement, points: Point[], delay: number, nodeEl: HTMLElement | null): void {
   const total = pathLength(points);
   const dash = Math.min(FLOW_PULSE_DASH_MAX, Math.max(FLOW_PULSE_DASH_MIN, total * FLOW_PULSE_DASH_RATIO));
   const travel = total + dash;
   const speed = Math.min(FLOW_PULSE_MAX_SPEED, FLOW_PULSE_BASE_SPEED + total * FLOW_PULSE_LENGTH_GAIN);
+  const durationSeconds = Number((travel / speed).toFixed(2));
+  const delaySeconds = Number(delay.toFixed(2));
   const pulse = svgEl('path', { d: pathD(points), class: 'flow-link-pulse' });
   pulse.style.strokeDasharray = `${round(dash)} ${Math.max(1, round(total))}`;
   pulse.style.setProperty('--flow-dash-from', String(round(travel)));
-  pulse.style.animationDuration = `${(travel / speed).toFixed(2)}s`;
-  pulse.style.animationDelay = `-${delay.toFixed(2)}s`;
+  pulse.style.animationDuration = `${durationSeconds.toFixed(2)}s`;
+  pulse.style.animationDelay = `-${delaySeconds.toFixed(2)}s`;
   svg.appendChild(pulse);
+  if (nodeEl) scheduleNodeEmit(nodeEl, durationSeconds, delaySeconds);
 }
 
 function drawFlows(flow: FlowData, nodeEls: Record<string, HTMLElement>): void {
@@ -307,6 +350,7 @@ function drawFlows(flow: FlowData, nodeEls: Record<string, HTMLElement>): void {
   const height = canvas.clientHeight;
   if (!width || !height) return;
 
+  clearEmitTimers();
   while (svg.firstChild) svg.removeChild(svg.firstChild);
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
   svg.setAttribute('width', String(width));
@@ -353,8 +397,10 @@ function drawFlows(flow: FlowData, nodeEls: Record<string, HTMLElement>): void {
     if (item.bidir) base.setAttribute('marker-start', 'url(#flow-arrow)');
     svg.appendChild(base);
 
-    appendPulse(svg, points, (edge.index * 0.53) % 3.3);
-    if (item.bidir) appendPulse(svg, [...points].reverse(), (edge.index * 0.53 + 1.65) % 3.3);
+    appendPulse(svg, points, (edge.index * 0.53) % 3.3, nodeEls[item.from] ?? null);
+    if (item.bidir) {
+      appendPulse(svg, [...points].reverse(), (edge.index * 0.53 + 1.65) % 3.3, nodeEls[item.to] ?? null);
+    }
 
     if (item.label) {
       if (mobile) {

@@ -411,6 +411,20 @@
     background: var(--bg);
 }
 
+.flow-node.is-emitting .flow-node-body {
+    animation: flow-node-emit 0.6s ease-out;
+}
+
+@keyframes flow-node-emit {
+    from {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--text) 35%, transparent);
+    }
+
+    to {
+        box-shadow: 0 0 0 6px transparent;
+    }
+}
+
 .flow-node-name {
     margin: 0;
     font-family: var(--font-mono);
@@ -637,6 +651,10 @@
     .flow-link-pulse {
         animation: none;
         display: none;
+    }
+
+    .flow-node.is-emitting .flow-node-body {
+        animation: none;
     }
 }
 
