@@ -115,12 +115,12 @@ homory.com, *.homory.com {
 		}
 		root * /homory/Application/Homory/app/current
 
-		# 根域为静态首页；整个 Next.js 应用挂在 /app（basePath: /app，如 /app/root）
+		# 根域为静态首页；整个 Next.js 应用挂在 /app/（basePath: /app）
 		@business path_regexp ^/app(?:/|$)
 		handle @business {
 			reverse_proxy 127.0.0.1:6789 {
 				header_up X-Real-IP {remote_host}
-				health_uri /app/root/login
+				health_uri /app/health
 				health_interval 32s
 				health_timeout 8s
 				health_status 200
