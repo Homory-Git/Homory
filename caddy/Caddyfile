@@ -101,7 +101,10 @@ homory.com, *.homory.com {
 
 	@app host app.homory.com
 	handle @app {
+		@business path_regexp ^/app(?:/|$)
 		import security-header
+		# Next.js 引导脚本为每次构建变化的 inline 脚本，/app/* 放行内联脚本；app 根静态站点仍使用哈希
+		vars @business csp_hash "'unsafe-inline'"
 		import locale-negotiation
 		import cache-policy
 		encode zstd gzip
@@ -116,7 +119,6 @@ homory.com, *.homory.com {
 		root * /homory/Application/Homory/app/current
 
 		# 根域为静态首页；整个 Next.js 应用挂在 /app/（basePath: /app）
-		@business path_regexp ^/app(?:/|$)
 		handle @business {
 			reverse_proxy 127.0.0.1:6789 {
 				header_up X-Real-IP {remote_host}
