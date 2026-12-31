@@ -84,7 +84,7 @@ homory.com, *.homory.com {
 		handle @business {
 			reverse_proxy 127.0.0.1:12345 {
 				header_up X-Real-IP {remote_host}
-				health_uri /
+				health_uri /api/health
 				health_interval 32s
 				health_timeout 8s
 				health_status 200
